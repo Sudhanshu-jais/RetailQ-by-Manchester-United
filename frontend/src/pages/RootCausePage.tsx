@@ -10,7 +10,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDownRight, ArrowUpRight, Search } from 'lucide-react';
 import { KpiCard } from '../components/KpiCard';
 import { ErrorPanel, LoadingPanel } from '../components/States';
 import { apiGet, formatCompactGBP, formatGBP } from '../lib/api';
@@ -84,33 +83,31 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
     : [];
 
   return (
-    <div className="space-y-6">
-      {/* Controls */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-800">
-            <Search className="h-4 w-4 text-indigo-600" />
-            Comparable-Period Root Cause Configuration
+    <div className="space-y-8">
+      <div className="border border-[#E8E6E1] bg-white p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#77746F]">
+            Comparable-Period Investigation Scope
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => applyPreset('q4_yoy')}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+              className="border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1 text-[11px] font-medium text-[#242424] hover:border-[#111111]"
             >
-              Sep–Nov YoY (2010 vs 2011)
+              Sep–Nov YoY
             </button>
             <button
               type="button"
               onClick={() => applyPreset('spring_yoy')}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+              className="border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1 text-[11px] font-medium text-[#242424] hover:border-[#111111]"
             >
-              Mar–May YoY (2010 vs 2011)
+              Mar–May YoY
             </button>
             <button
               type="button"
               onClick={() => applyPreset('h1_h2_2011')}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+              className="border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1 text-[11px] font-medium text-[#242424] hover:border-[#111111]"
             >
               H1 vs H2 2011
             </button>
@@ -119,24 +116,24 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Period A Start</label>
-            <input type="date" value={pAStart} onChange={(e) => setPAStart(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Period A Start</label>
+            <input type="date" value={pAStart} onChange={(e) => setPAStart(e.target.value)} className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs" />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Period A End</label>
-            <input type="date" value={pAEnd} onChange={(e) => setPAEnd(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Period A End</label>
+            <input type="date" value={pAEnd} onChange={(e) => setPAEnd(e.target.value)} className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs" />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Period B Start</label>
-            <input type="date" value={pBStart} onChange={(e) => setPBStart(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Period B Start</label>
+            <input type="date" value={pBStart} onChange={(e) => setPBStart(e.target.value)} className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs" />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Period B End</label>
-            <input type="date" value={pBEnd} onChange={(e) => setPBEnd(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs" />
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Period B End</label>
+            <input type="date" value={pBEnd} onChange={(e) => setPBEnd(e.target.value)} className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs" />
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Country</label>
-            <select value={country} onChange={(e) => setCountry(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Country</label>
+            <select value={country} onChange={(e) => setCountry(e.target.value)} className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs">
               <option value="ALL">All Countries</option>
               {filters?.countries.map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -144,8 +141,8 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Product (SKU)</label>
-            <select value={stockCode} onChange={(e) => setStockCode(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Product (SKU)</label>
+            <select value={stockCode} onChange={(e) => setStockCode(e.target.value)} className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs">
               <option value="ALL">All Merchandise</option>
               {filters?.products.map((p) => (
                 <option key={p.stock_code} value={p.stock_code}>
@@ -162,7 +159,6 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
 
       {!loading && !error && data && (
         <>
-          {/* Headline KPIs */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <KpiCard
               label="Period A Net Value"
@@ -187,26 +183,25 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
             />
           </div>
 
-          {/* Decomposition + Narrative Findings */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h2 className="text-sm font-semibold text-slate-900">Revenue Change Attribution (GBP)</h2>
-              <p className="mb-4 text-xs text-slate-500">
-                Exact midpoint decomposition: Volume Effect + Price Effect + Cancellation Shift = Net Change
+            <div className="border border-[#E8E6E1] bg-white p-6">
+              <h2 className="font-display text-sm font-semibold text-[#111111]">Revenue Change Attribution (GBP)</h2>
+              <p className="mb-5 text-xs text-[#77746F]">
+                Exact midpoint decomposition: Volume + Price + Cancellation Shift = Net Change
               </p>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={decompChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                    <XAxis dataKey="driver" tick={{ fontSize: 11, fill: '#475569' }} />
-                    <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(v: number) => formatCompactGBP(v)} />
-                    <ReferenceLine y={0} stroke="#94A3B8" />
-                    <Tooltip formatter={(val: unknown) => formatGBP(Number(val))} />
-                    <Bar dataKey="value" name="Impact (£)" radius={[4, 4, 0, 0]}>
+                    <CartesianGrid strokeDasharray="2 2" stroke="#E8E6E1" vertical={false} />
+                    <XAxis dataKey="driver" tick={{ fontSize: 11, fill: '#242424' }} axisLine={{ stroke: '#E8E6E1' }} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: '#77746F' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => formatCompactGBP(v)} />
+                    <ReferenceLine y={0} stroke="#A69F92" />
+                    <Tooltip formatter={(val: unknown) => formatGBP(Number(val))} contentStyle={{ fontSize: 12, borderRadius: 0, borderColor: '#242424' }} />
+                    <Bar dataKey="value" name="Impact (£)">
                       {decompChartData.map((entry, idx) => (
                         <Cell
                           key={idx}
-                          fill={entry.driver === 'Net Change' ? '#4F46E5' : entry.value >= 0 ? '#10B981' : '#EF4444'}
+                          fill={entry.driver === 'Net Change' ? '#111111' : entry.value >= 0 ? '#2E6F5E' : '#9E3B3B'}
                         />
                       ))}
                     </Bar>
@@ -215,63 +210,62 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="flex flex-col justify-between border border-[#E8E6E1] bg-white p-6">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">Evidence-Backed Diagnosis</h2>
-                <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700">
+                <h2 className="font-display text-sm font-semibold text-[#111111]">Evidence-Backed Diagnosis</h2>
+                <ul className="mt-4 space-y-3 text-xs leading-relaxed text-[#242424]">
                   {data.findings.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
-                      <span>{f}</span>
+                    <li key={i} className="border-l-2 border-[#E8E6E1] pl-3">
+                      {f}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
-                <div className="font-semibold text-slate-800">Cleaning Sensitivity Check</div>
-                <div className="mt-1 grid grid-cols-3 gap-2 font-mono text-[11px]">
+              <div className="mt-5 border border-[#E8E6E1] bg-[#F5F4F0] p-4 text-xs">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#77746F]">
+                  Cleaning Sensitivity Check
+                </div>
+                <div className="mt-2 grid grid-cols-3 gap-3 font-mono text-[11px]">
                   <div>
-                    <span className="block text-[10px] text-slate-500">Clean Merch</span>
-                    <span className="font-semibold text-slate-900">{formatGBP(data.cleaning_sensitivity.net_merchandise_delta_gbp)}</span>
+                    <span className="block text-[10px] text-[#77746F]">Clean Merch</span>
+                    <span className="font-semibold text-[#111111] tabular-nums">{formatGBP(data.cleaning_sensitivity.net_merchandise_delta_gbp)}</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-slate-500">Gross (No Cancels)</span>
-                    <span className="font-semibold text-slate-700">{formatGBP(data.cleaning_sensitivity.gross_without_cancellations_delta_gbp)}</span>
+                    <span className="block text-[10px] text-[#77746F]">Gross Only</span>
+                    <span className="font-semibold text-[#242424] tabular-nums">{formatGBP(data.cleaning_sensitivity.gross_without_cancellations_delta_gbp)}</span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-slate-500">With Op Codes</span>
-                    <span className="font-semibold text-slate-700">{formatGBP(data.cleaning_sensitivity.including_operational_codes_delta_gbp)}</span>
+                    <span className="block text-[10px] text-[#77746F]">With Op Codes</span>
+                    <span className="font-semibold text-[#242424] tabular-nums">{formatGBP(data.cleaning_sensitivity.including_operational_codes_delta_gbp)}</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Product & Country Contributors */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
-              <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-3.5">
-                <ArrowDownRight className="h-4 w-4 text-rose-600" />
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+            <div className="border border-[#E8E6E1] bg-white">
+              <div className="border-b border-[#E8E6E1] px-5 py-3.5">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#77746F]">
                   Largest Negative Product Contributors
                 </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-[11px] text-slate-500">
+                  <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
                       <th className="px-4 py-2.5">SKU</th>
                       <th className="px-4 py-2.5">Description</th>
                       <th className="px-4 py-2.5 text-right">Delta</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#E8E6E1]">
                     {data.top_declines.map((p) => (
-                      <tr key={p.stock_code} className="hover:bg-slate-50">
-                        <td className="px-4 py-2 font-mono font-medium text-slate-900">{p.stock_code}</td>
-                        <td className="px-4 py-2 text-slate-600">{p.description}</td>
-                        <td className="px-4 py-2 text-right font-mono font-semibold text-rose-600">
+                      <tr key={p.stock_code} className="hover:bg-[#F5F4F0]/60">
+                        <td className="px-4 py-2 font-mono font-medium text-[#111111]">{p.stock_code}</td>
+                        <td className="px-4 py-2 text-[#242424]">{p.description}</td>
+                        <td className="px-4 py-2 text-right font-mono font-semibold text-[#9E3B3B] tabular-nums">
                           {formatGBP(p.delta_gbp)}
                         </td>
                       </tr>
@@ -281,28 +275,27 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
-              <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-3.5">
-                <ArrowUpRight className="h-4 w-4 text-emerald-600" />
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+            <div className="border border-[#E8E6E1] bg-white">
+              <div className="border-b border-[#E8E6E1] px-5 py-3.5">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#77746F]">
                   Largest Positive Product Contributors
                 </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-[11px] text-slate-500">
+                  <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
                       <th className="px-4 py-2.5">SKU</th>
                       <th className="px-4 py-2.5">Description</th>
                       <th className="px-4 py-2.5 text-right">Delta</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#E8E6E1]">
                     {data.top_gains.map((p) => (
-                      <tr key={p.stock_code} className="hover:bg-slate-50">
-                        <td className="px-4 py-2 font-mono font-medium text-slate-900">{p.stock_code}</td>
-                        <td className="px-4 py-2 text-slate-600">{p.description}</td>
-                        <td className="px-4 py-2 text-right font-mono font-semibold text-emerald-600">
+                      <tr key={p.stock_code} className="hover:bg-[#F5F4F0]/60">
+                        <td className="px-4 py-2 font-mono font-medium text-[#111111]">{p.stock_code}</td>
+                        <td className="px-4 py-2 text-[#242424]">{p.description}</td>
+                        <td className="px-4 py-2 text-right font-mono font-semibold text-[#2E6F5E] tabular-nums">
                           +{formatGBP(p.delta_gbp)}
                         </td>
                       </tr>
@@ -313,12 +306,11 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
             </div>
           </div>
 
-          {/* Recommended Next Actions */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h3 className="text-sm font-semibold text-slate-900">Recommended Next Investigations for the Retailer</h3>
-            <ul className="mt-2.5 grid grid-cols-1 gap-2 text-xs text-slate-700 md:grid-cols-2">
+          <div className="border border-[#E8E6E1] bg-white p-6">
+            <h3 className="font-display text-sm font-semibold text-[#111111]">Recommended Next Investigations</h3>
+            <ul className="mt-3 grid grid-cols-1 gap-3 text-xs text-[#242424] md:grid-cols-2">
               {data.next_actions.map((a, i) => (
-                <li key={i} className="rounded-lg border border-slate-100 bg-slate-50 p-3">
+                <li key={i} className="border border-[#E8E6E1] bg-[#F5F4F0] p-3.5 leading-relaxed">
                   {a}
                 </li>
               ))}

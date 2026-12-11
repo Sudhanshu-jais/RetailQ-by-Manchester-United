@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ErrorPanel, LoadingPanel } from '../components/States';
 import { apiGet, formatGBP, formatNum } from '../lib/api';
 import type { TruthEngineResponse } from '../types/api';
@@ -25,107 +25,95 @@ export const TruthEnginePage: React.FC = () => {
     void load();
   }, []);
 
-  if (loading) return <LoadingPanel label="Loading Truth Engine audit trail..." />;
+  if (loading) return <LoadingPanel label="Loading Truth Engine reconciliation ledger..." />;
   if (error) return <ErrorPanel message={error} onRetry={load} />;
   if (!data) return null;
 
   return (
-    <div className="space-y-6">
-      {/* Score + Formula */}
+    <div className="space-y-8">
+      {/* Score + Component Breakdown */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">
-            <ShieldCheck className="h-4 w-4" />
-            Data Quality Score
+        <div className="border border-[#E8E6E1] bg-white p-6">
+          <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77746F]">
+            Structural Data Quality Score
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-4xl font-bold tracking-tight text-slate-900 tabular-nums">
+          <div className="font-display mt-3 flex items-baseline gap-2">
+            <span className="text-4xl font-semibold tracking-tight text-[#111111] tabular-nums">
               {data.data_quality.overall_score}
             </span>
-            <span className="text-sm font-medium text-slate-500">/ 100</span>
+            <span className="text-sm text-[#77746F]">/ 100</span>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-slate-600">
+          <p className="mt-3 text-xs leading-relaxed text-[#77746F]">
             {data.data_quality.formula_description}
+          </p>
+          <p className="mt-3 border-t border-[#E8E6E1] pt-3 text-[11px] text-[#77746F]">
+            Note: A high structural score measures completeness and deduplication—it does not guarantee external accounting parity.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
           {data.data_quality.components.map((comp) => (
-            <div key={comp.name} className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+            <div key={comp.name} className="border border-[#E8E6E1] bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-800">{comp.name}</span>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-mono text-slate-600">
+                <span className="text-xs font-semibold text-[#111111]">{comp.name}</span>
+                <span className="font-mono text-[11px] text-[#77746F]">
                   Weight {(comp.weight * 100).toFixed(0)}%
                 </span>
               </div>
-              <div className="mt-2 flex items-center gap-3">
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full bg-indigo-600"
-                    style={{ width: `${comp.score}%` }}
-                  />
+              <div className="mt-3 flex items-center gap-3">
+                <div className="h-1.5 flex-1 bg-[#E8E6E1]">
+                  <div className="h-full bg-[#111111]" style={{ width: `${comp.score}%` }} />
                 </div>
-                <span className="font-mono text-xs font-semibold text-slate-900">{comp.score}%</span>
+                <span className="font-mono text-xs font-semibold text-[#111111] tabular-nums">{comp.score}%</span>
               </div>
-              <p className="mt-2 text-[11px] text-slate-500">{comp.detail}</p>
+              <p className="mt-2.5 text-[11px] text-[#77746F]">{comp.detail}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Warnings */}
+      {/* Material Audit Warnings */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {data.warnings.map((w, idx) => (
-          <div
-            key={idx}
-            className={`rounded-xl border p-4 ${
-              w.severity === 'high'
-                ? 'border-amber-200 bg-amber-50/80'
-                : 'border-slate-200 bg-white'
-            }`}
-          >
-            <div className="flex items-start gap-2.5">
-              <AlertTriangle
-                className={`mt-0.5 h-4 w-4 shrink-0 ${
-                  w.severity === 'high' ? 'text-amber-600' : 'text-slate-500'
-                }`}
-              />
-              <div>
-                <div className="text-xs font-semibold text-slate-900">{w.title}</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{w.detail}</p>
-              </div>
+          <div key={idx} className="border border-[#E8E6E1] bg-white p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9E3B3B]">
+                {w.severity} priority
+              </span>
             </div>
+            <div className="mt-2 text-xs font-semibold text-[#111111]">{w.title}</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#77746F]">{w.detail}</p>
           </div>
         ))}
       </div>
 
-      {/* Cleaning Impact Spotlight: Example Where Cleaning Changes the Answer */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h2 className="text-sm font-semibold text-slate-900">
-          Proof: Where Cleaning Changes the Business Answer
+      {/* Cleaning Impact Proof */}
+      <div className="border border-[#E8E6E1] bg-white p-6">
+        <h2 className="font-display text-sm font-semibold text-[#111111]">
+          Reconciliation Proof: Where Cleaning Alters the Ranking
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Counting gross sales without cancellation reversals falsely ranks single-invoice mega-orders as #1 and #2 products.
+        <p className="mt-1 text-xs text-[#77746F]">
+          Gross sales without cancellation matching falsely elevate single-invoice bulk reversals to top-selling positions.
         </p>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.cleaning_impact_examples.reversal_spotlights.map((item) => (
-            <div key={item.stock_code} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+            <div key={item.stock_code} className="border border-[#E8E6E1] bg-[#F5F4F0] p-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-indigo-700">SKU {item.stock_code}</span>
-                <span className="rounded bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                <span className="font-mono text-xs font-semibold text-[#111111]">SKU {item.stock_code}</span>
+                <span className="font-mono text-[11px] font-medium text-[#9E3B3B]">
                   -{formatGBP(item.difference_gbp)} reversed
                 </span>
               </div>
-              <div className="mt-1 text-xs font-medium text-slate-800">{item.description}</div>
-              <div className="mt-3 flex items-center gap-3 text-xs">
+              <div className="mt-1 text-xs text-[#242424]">{item.description}</div>
+              <div className="mt-4 flex items-center gap-4 border-t border-[#E8E6E1] pt-3 text-xs">
                 <div>
-                  <div className="text-[10px] uppercase text-slate-500">Uncleaned Gross</div>
-                  <div className="font-mono font-semibold text-slate-700">{formatGBP(item.gross_uncleaned_gbp)}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#77746F]">Uncleaned Gross</div>
+                  <div className="font-mono font-medium text-[#242424] tabular-nums">{formatGBP(item.gross_uncleaned_gbp)}</div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-slate-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#A69F92]" />
                 <div>
-                  <div className="text-[10px] uppercase text-slate-500">True Net Merchandise</div>
-                  <div className="font-mono font-semibold text-emerald-700">{formatGBP(item.net_after_cancellations_gbp)}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#77746F]">True Net Merchandise</div>
+                  <div className="font-mono font-semibold text-[#2E6F5E] tabular-nums">{formatGBP(item.net_after_cancellations_gbp)}</div>
                 </div>
               </div>
             </div>
@@ -133,40 +121,40 @@ export const TruthEnginePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Before vs After Table */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Before vs. After Cleaning Metric Comparison</h2>
-          <p className="text-xs text-slate-500">
-            Raw workbook ({formatNum(data.raw_meta.raw_total_rows)} rows) vs. Clean All vs. Clean Merchandise (excluding POST/M/D/BANK CHARGES)
+      {/* Before vs After Reconciliation Table */}
+      <div className="border border-[#E8E6E1] bg-white">
+        <div className="border-b border-[#E8E6E1] px-6 py-4">
+          <h2 className="font-display text-sm font-semibold text-[#111111]">Before vs. After Reconciliation Ledger</h2>
+          <p className="text-xs text-[#77746F]">
+            Raw workbook ({formatNum(data.raw_meta.raw_total_rows)} rows) vs. Clean All vs. Clean Merchandise
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">
               <tr>
-                <th className="px-4 py-3">Metric</th>
-                <th className="px-4 py-3">Unit</th>
-                <th className="px-4 py-3 text-right">Raw Workbook</th>
-                <th className="px-4 py-3 text-right">Clean (All Retained)</th>
-                <th className="px-4 py-3 text-right">Clean Merchandise</th>
-                <th className="px-4 py-3 text-right">Delta (Raw → Merch)</th>
+                <th className="px-5 py-3">Metric</th>
+                <th className="px-5 py-3">Unit</th>
+                <th className="px-5 py-3 text-right">Raw Workbook</th>
+                <th className="px-5 py-3 text-right">Clean (All)</th>
+                <th className="px-5 py-3 text-right">Clean Merchandise</th>
+                <th className="px-5 py-3 text-right">Delta (Raw → Merch)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#E8E6E1]">
               {data.comparison_table.map((r) => {
                 const isGBP = r.unit.includes('GBP');
                 const fmt = (v: number) => (isGBP ? formatGBP(v) : formatNum(v));
                 return (
-                  <tr key={r.metric} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-2.5 font-medium text-slate-900">{r.metric}</td>
-                    <td className="px-4 py-2.5 text-slate-500">{r.unit}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-slate-600 tabular-nums">{fmt(r.raw)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-slate-700 tabular-nums">{fmt(r.clean_all)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-slate-900 tabular-nums">
+                  <tr key={r.metric} className="hover:bg-[#F5F4F0]/60">
+                    <td className="px-5 py-2.5 font-medium text-[#111111]">{r.metric}</td>
+                    <td className="px-5 py-2.5 text-[#77746F]">{r.unit}</td>
+                    <td className="px-5 py-2.5 text-right font-mono text-[#77746F] tabular-nums">{fmt(r.raw)}</td>
+                    <td className="px-5 py-2.5 text-right font-mono text-[#242424] tabular-nums">{fmt(r.clean_all)}</td>
+                    <td className="px-5 py-2.5 text-right font-mono font-semibold text-[#111111] tabular-nums">
                       {fmt(r.clean_merchandise)}
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono text-indigo-700 tabular-nums">
+                    <td className="px-5 py-2.5 text-right font-mono text-[#242424] tabular-nums">
                       {r.delta_raw_to_merch > 0 ? `+${fmt(r.delta_raw_to_merch)}` : fmt(r.delta_raw_to_merch)}
                     </td>
                   </tr>
@@ -177,32 +165,31 @@ export const TruthEnginePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Audit Trail */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Transparent Cleaning Audit Trail (7 Rules)</h2>
+      {/* 7-Rule Audit Ledger */}
+      <div className="border border-[#E8E6E1] bg-white">
+        <div className="border-b border-[#E8E6E1] px-6 py-4">
+          <h2 className="font-display text-sm font-semibold text-[#111111]">Cleaning Audit Trail (7 Rules)</h2>
         </div>
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#E8E6E1]">
           {data.audit_steps.map((s) => (
-            <div key={s.rule_id} className="flex flex-col justify-between gap-3 px-5 py-4 sm:flex-row sm:items-center">
+            <div key={s.rule_id} className="flex flex-col justify-between gap-4 px-6 py-4 sm:flex-row sm:items-center">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  <span className="font-mono text-[11px] font-semibold text-indigo-700">{s.rule_id}</span>
-                  <span className="text-xs font-semibold text-slate-900">{s.title}</span>
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-[11px] font-semibold text-[#111111]">{s.rule_id}</span>
+                  <span className="text-xs font-semibold text-[#242424]">{s.title}</span>
                 </div>
-                <p className="text-xs text-slate-600">{s.description}</p>
+                <p className="text-xs text-[#77746F]">{s.description}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-4 text-right">
+              <div className="flex shrink-0 items-center gap-6 text-right">
                 <div>
-                  <div className="text-[10px] uppercase text-slate-400">Rows</div>
-                  <div className="font-mono text-xs font-semibold text-slate-900">{formatNum(s.rows_affected)}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#A69F92]">Rows</div>
+                  <div className="font-mono text-xs font-semibold text-[#111111] tabular-nums">{formatNum(s.rows_affected)}</div>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase text-slate-400">Value Impact</div>
-                  <div className="font-mono text-xs font-semibold text-slate-900">{formatGBP(s.value_impact_gbp)}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#A69F92]">Value Impact</div>
+                  <div className="font-mono text-xs font-semibold text-[#111111] tabular-nums">{formatGBP(s.value_impact_gbp)}</div>
                 </div>
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold uppercase text-slate-700">
+                <span className="border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1 font-mono text-[10px] uppercase text-[#242424]">
                   {s.action.replace(/_/g, ' ')}
                 </span>
               </div>

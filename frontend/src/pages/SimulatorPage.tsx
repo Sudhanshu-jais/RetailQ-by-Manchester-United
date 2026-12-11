@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Sliders } from 'lucide-react';
 import { KpiCard } from '../components/KpiCard';
 import { ErrorPanel, LoadingPanel } from '../components/States';
 import { apiPost, formatCompactGBP, formatGBP, formatNum } from '../lib/api';
@@ -63,27 +62,24 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
   }, [scenarioType, startDate, endDate, country, stockCode, volumePct, targetUplift]);
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex items-center gap-2.5">
-        <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
-        <span>
-          <strong>Hypothetical Counterfactual Workspace:</strong> Simulated values are historical what-if exercises—not guaranteed future revenue, profit, or cash flow.
-        </span>
+    <div className="space-y-8">
+      <div className="border-l-2 border-[#111111] bg-white px-5 py-3.5 text-xs text-[#242424] border-y border-r border-[#E8E6E1]">
+        <span className="font-semibold uppercase tracking-[0.12em] text-[#111111]">Hypothetical Counterfactual Notice: </span>
+        Simulated outcomes reflect historical what-if assumptions only—not actual performance or guaranteed future revenue.
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-800">
-          <Sliders className="h-4 w-4 text-indigo-600" />
-          Scenario Parameters
+      <div className="border border-[#E8E6E1] bg-white p-6 space-y-5">
+        <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#77746F]">
+          User-Adjusted Scenario Assumptions
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Scenario</label>
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Scenario Model</label>
             <select
               value={scenarioType}
               onChange={(e) => setScenarioType(e.target.value as typeof scenarioType)}
-              className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs"
+              className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs text-[#111111]"
             >
               <option value="volume_shift">Volume Shift (%)</option>
               <option value="exclude_cancellations">Zero-Cancellation Upper Bound</option>
@@ -92,11 +88,11 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Country Scope</label>
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Country Scope</label>
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs"
+              className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs text-[#111111]"
             >
               <option value="ALL">All Countries</option>
               {filters?.countries.map((c) => (
@@ -105,11 +101,11 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Product Scope</label>
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Product Scope</label>
             <select
               value={stockCode}
               onChange={(e) => setStockCode(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs"
+              className="mt-1 w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1.5 text-xs text-[#111111]"
             >
               <option value="ALL">All Merchandise</option>
               {filters?.products.map((p) => (
@@ -120,19 +116,19 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-medium text-slate-500">Window</label>
+            <label className="block text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">Historical Window</label>
             <div className="mt-1 flex gap-1.5">
-              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="w-1/2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px]" />
-              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="w-1/2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px]" />
+              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="w-1/2 border border-[#E8E6E1] bg-[#F5F4F0] px-2 py-1.5 text-[11px]" />
+              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="w-1/2 border border-[#E8E6E1] bg-[#F5F4F0] px-2 py-1.5 text-[11px]" />
             </div>
           </div>
         </div>
 
         {scenarioType === 'volume_shift' && (
-          <div className="pt-2">
+          <div className="border-t border-[#E8E6E1] pt-4">
             <div className="flex justify-between text-xs">
-              <span className="font-medium text-slate-600">Volume Change (%)</span>
-              <span className="font-mono font-semibold text-indigo-700">{volumePct > 0 ? `+${volumePct}%` : `${volumePct}%`}</span>
+              <span className="font-medium text-[#242424]">Assumed Volume Shift (%)</span>
+              <span className="font-mono font-semibold text-[#111111]">{volumePct > 0 ? `+${volumePct}%` : `${volumePct}%`}</span>
             </div>
             <input
               type="range"
@@ -141,66 +137,74 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
               step={5}
               value={volumePct}
               onChange={(e) => setVolumePct(Number(e.target.value))}
-              className="mt-1 w-full accent-indigo-600"
+              className="mt-2 w-full accent-[#111111]"
             />
           </div>
         )}
 
         {scenarioType === 'target_contribution' && (
-          <div className="pt-2">
-            <label className="block text-xs font-medium text-slate-600">Target Sales Uplift (GBP £)</label>
+          <div className="border-t border-[#E8E6E1] pt-4">
+            <label className="block text-xs font-medium text-[#242424]">Target Sales Uplift (GBP £)</label>
             <input
               type="number"
               min={1000}
               step={5000}
               value={targetUplift}
               onChange={(e) => setTargetUplift(Number(e.target.value))}
-              className="mt-1 w-48 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-mono text-xs"
+              className="mt-1 w-48 border border-[#E8E6E1] bg-[#F5F4F0] px-3 py-1.5 font-mono text-xs"
             />
           </div>
         )}
       </div>
 
-      {loading && <LoadingPanel label="Running historical simulation..." />}
+      {loading && <LoadingPanel label="Computing counterfactual scenario..." />}
       {error && <ErrorPanel message={error} onRetry={runSim} />}
 
       {!loading && !error && data && (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <KpiCard label="Baseline Net Value" value={formatCompactGBP(data.baseline.net_value_gbp)} subtext={`${formatNum(data.baseline.units_net)} net units`} />
-            <KpiCard label="Simulated Net Value (Hypothetical)" value={formatCompactGBP(data.simulated.net_value_gbp)} subtext={`${formatNum(data.simulated.units_net)} simulated units`} />
             <KpiCard
-              label="Simulated Difference"
+              label="Actual Historical Baseline"
+              value={formatCompactGBP(data.baseline.net_value_gbp)}
+              subtext={`${formatNum(data.baseline.units_net)} actual net units`}
+            />
+            <KpiCard
+              label="Estimated Scenario Outcome"
+              value={formatCompactGBP(data.simulated.net_value_gbp)}
+              subtext={`${formatNum(data.simulated.units_net)} estimated units (Hypothetical)`}
+            />
+            <KpiCard
+              label="Estimated Variance"
               value={`${data.difference.net_value_gbp >= 0 ? '+' : ''}${formatGBP(data.difference.net_value_gbp)}`}
-              subtext={`${data.difference.net_value_pct >= 0 ? '+' : ''}${data.difference.net_value_pct}% vs baseline`}
+              subtext={`${data.difference.net_value_pct >= 0 ? '+' : ''}${data.difference.net_value_pct}% vs actual baseline`}
               tone={data.difference.net_value_gbp >= 0 ? 'positive' : 'negative'}
             />
           </div>
 
           {data.details.top_contributors && (
-            <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
-              <div className="border-b border-slate-200 px-5 py-3.5">
-                <h3 className="text-sm font-semibold text-slate-900">Top 10 Products Needed to Reach Target Uplift</h3>
+            <div className="border border-[#E8E6E1] bg-white">
+              <div className="border-b border-[#E8E6E1] px-6 py-4">
+                <h3 className="font-display text-sm font-semibold text-[#111111]">Proportional Contribution Schedule (Top 10 SKUs)</h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-[11px] text-slate-500">
+                  <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
-                      <th className="px-4 py-2.5">SKU</th>
-                      <th className="px-4 py-2.5">Description</th>
-                      <th className="px-4 py-2.5 text-right">Baseline</th>
-                      <th className="px-4 py-2.5 text-right">Required Uplift</th>
-                      <th className="px-4 py-2.5 text-right">Growth %</th>
+                      <th className="px-5 py-3">SKU</th>
+                      <th className="px-5 py-3">Description</th>
+                      <th className="px-5 py-3 text-right">Actual Baseline</th>
+                      <th className="px-5 py-3 text-right">Estimated Uplift</th>
+                      <th className="px-5 py-3 text-right">Required Growth</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#E8E6E1]">
                     {data.details.top_contributors.map((c) => (
-                      <tr key={c.stock_code}>
-                        <td className="px-4 py-2 font-mono font-medium">{c.stock_code}</td>
-                        <td className="px-4 py-2 text-slate-600">{c.description}</td>
-                        <td className="px-4 py-2 text-right font-mono">{formatGBP(c.baseline_gbp)}</td>
-                        <td className="px-4 py-2 text-right font-mono font-semibold text-indigo-700">+{formatGBP(c.required_uplift_gbp)}</td>
-                        <td className="px-4 py-2 text-right font-mono">+{c.required_growth_pct}%</td>
+                      <tr key={c.stock_code} className="hover:bg-[#F5F4F0]/60">
+                        <td className="px-5 py-2.5 font-mono font-medium text-[#111111]">{c.stock_code}</td>
+                        <td className="px-5 py-2.5 text-[#242424]">{c.description}</td>
+                        <td className="px-5 py-2.5 text-right font-mono tabular-nums">{formatGBP(c.baseline_gbp)}</td>
+                        <td className="px-5 py-2.5 text-right font-mono font-semibold text-[#2E6F5E] tabular-nums">+{formatGBP(c.required_uplift_gbp)}</td>
+                        <td className="px-5 py-2.5 text-right font-mono tabular-nums">+{c.required_growth_pct}%</td>
                       </tr>
                     ))}
                   </tbody>
@@ -209,9 +213,9 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
             </div>
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">Scenario Assumptions &amp; Limitations</h3>
-            <ul className="mt-2 space-y-1.5 text-xs text-slate-600">
+          <div className="border border-[#E8E6E1] bg-white p-6">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#77746F]">Model Assumptions &amp; Limitations</h3>
+            <ul className="mt-2.5 space-y-1.5 text-xs text-[#77746F]">
               {data.assumptions.map((a, i) => (
                 <li key={i}>• {a}</li>
               ))}

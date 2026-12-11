@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Activity,
-  AlertTriangle,
   BarChart3,
   FileText,
   GitCompare,
@@ -34,48 +33,50 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const NAV_ITEMS: Array<{ id: NavTab; label: string; subtitle: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'command', label: 'Decision Center', subtitle: 'Guided workflow & Q&A', icon: Sparkles },
-  { id: 'overview', label: 'Executive Overview', subtitle: 'KPIs & demand trends', icon: BarChart3 },
-  { id: 'truth', label: 'Truth Engine', subtitle: 'Data quality & cleaning', icon: ShieldCheck },
-  { id: 'investigate', label: 'Root Cause', subtitle: 'Period & driver attribution', icon: GitCompare },
-  { id: 'basket', label: 'Market Basket', subtitle: 'Cross-sell & Lift rules', icon: Layers },
-  { id: 'simulator', label: 'Decision Simulator', subtitle: 'What-if counterfactuals', icon: Sliders },
-  { id: 'signals', label: 'Silent Signals', subtitle: 'Statistical anomalies', icon: Activity },
-  { id: 'customers', label: 'Customer Intel', subtitle: 'RFM & cohort retention', icon: Users },
-  { id: 'forecast', label: 'Forecast Lab', subtitle: 'Chronological validation', icon: TrendingUp },
-  { id: 'reports', label: 'Executive Reports', subtitle: 'CSV & PDF exports', icon: FileText },
+const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: 'command', label: 'Decision Center', icon: Sparkles },
+  { id: 'overview', label: 'Executive Overview', icon: BarChart3 },
+  { id: 'truth', label: 'Truth Engine', icon: ShieldCheck },
+  { id: 'investigate', label: 'Root Cause', icon: GitCompare },
+  { id: 'basket', label: 'Market Basket', icon: Layers },
+  { id: 'simulator', label: 'Decision Simulator', icon: Sliders },
+  { id: 'signals', label: 'Silent Signals', icon: Activity },
+  { id: 'customers', label: 'Customer Intel', icon: Users },
+  { id: 'forecast', label: 'Forecast Lab', icon: TrendingUp },
+  { id: 'reports', label: 'Executive Reports', icon: FileText },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, dqScore, children }) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const navContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0F172A] px-3 py-5 text-slate-200">
+    <div className="flex h-full flex-col justify-between bg-[#111111] px-4 py-6 text-[#A69F92]">
       <div>
-        <div className="mb-6 flex items-center justify-between px-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500 text-sm font-bold text-white shadow-sm">
-              RQ
-            </div>
-            <div>
-              <div className="text-sm font-bold tracking-tight text-white">RETAILIQ</div>
-              <div className="text-[11px] text-slate-400">Decision Intelligence</div>
-            </div>
+        {/* Brand Header */}
+        <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5 px-1">
+          <div className="flex flex-col">
+            <img
+              src="/retailiq-logo.png"
+              alt="RetailiQ"
+              className="h-9 w-auto object-contain object-left invert contrast-200 mix-blend-screen select-none"
+            />
+            <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#77746F]">
+              Decision Intelligence
+            </span>
           </div>
           <button
             type="button"
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+            className="p-1 text-[#A69F92] hover:text-white lg:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mb-2 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Workspace
+        <div className="mb-2.5 px-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#77746F]">
+          Intelligence Suite
         </div>
-        <nav className="space-y-1">
+        <nav className="space-y-0.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -87,42 +88,37 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, dqScore,
                   onSelectTab(item.id);
                   setMobileOpen(false);
                 }}
-                className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                className={`flex w-full items-center gap-3 border-l-2 px-3 py-2 text-left text-[13px] transition-colors ${
                   active
-                    ? 'bg-indigo-600/20 text-white ring-1 ring-indigo-500/40'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                    ? 'border-white bg-white/[0.04] font-medium text-white'
+                    : 'border-transparent text-[#A69F92] hover:bg-white/[0.02] hover:text-white'
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-indigo-400' : 'text-slate-400'}`} />
-                <div className="min-w-0">
-                  <div className="truncate text-[13px] font-medium leading-tight">{item.label}</div>
-                  <div className="truncate text-[10px] text-slate-400">{item.subtitle}</div>
-                </div>
+                <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-white' : 'text-[#77746F]'}`} />
+                <span className="truncate">{item.label}</span>
               </button>
             );
           })}
         </nav>
       </div>
 
-      <div className="mt-6 space-y-2.5 rounded-lg border border-slate-800 bg-slate-900/80 p-3 text-[11px] text-slate-300">
+      {/* Scope & Integrity Footer */}
+      <div className="mt-6 border-t border-white/10 pt-4 text-[11px] text-[#77746F]">
         <div className="flex items-center justify-between">
-          <span className="font-medium text-slate-400">Truth Engine Score</span>
-          <span className="font-mono font-semibold text-emerald-400">
+          <span className="uppercase tracking-[0.12em] text-[10px]">Data Quality</span>
+          <span className="font-mono text-xs text-white tabular-nums">
             {dqScore !== undefined ? `${dqScore}/100` : '—'}
           </span>
         </div>
-        <div className="flex items-start gap-1.5 text-[10px] leading-relaxed text-slate-400">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-          <span>
-            UCI Online Retail II (2009–2011). No COGS, inventory, or cash-flow data.
-          </span>
-        </div>
+        <p className="mt-2 leading-relaxed text-[10px] text-[#77746F]">
+          UCI Online Retail II (2009–2011). Excludes COGS, inventory, and cash-flow records.
+        </p>
       </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-slate-900">
+    <div className="flex min-h-screen bg-[#F5F4F0] text-[#242424]">
       {/* Desktop Sidebar */}
       <aside className="hidden w-60 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">{navContent}</div>
@@ -131,42 +127,37 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, dqScore,
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="w-64 shrink-0">{navContent}</div>
-          <div className="flex-1 bg-slate-950/50" onClick={() => setMobileOpen(false)} />
+          <div className="w-60 shrink-0">{navContent}</div>
+          <div className="flex-1 bg-black/50" onClick={() => setMobileOpen(false)} />
         </div>
       )}
 
-      {/* Main Content */}
+      {/* Main Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E8E6E1] bg-white px-5 py-3.5 sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 lg:hidden"
+              className="border border-[#E8E6E1] p-1.5 text-[#242424] hover:bg-[#F5F4F0] lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div>
-              <h1 className="text-sm font-semibold text-slate-900 sm:text-base">
+              <h1 className="font-display text-sm font-semibold tracking-tight text-[#111111] sm:text-base">
                 {NAV_ITEMS.find((i) => i.id === activeTab)?.label}
               </h1>
-              <p className="hidden text-xs text-slate-500 sm:block">
-                From Raw Transactions to Confident Business Decisions
-              </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 sm:inline-flex">
-              PS-08 · Online Retail II
-            </span>
-            <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700">
+          <div className="flex items-center gap-4 text-[11px] text-[#77746F]">
+            <span className="hidden sm:inline">UCI Online Retail II · 2009–2011</span>
+            <span className="border-l border-[#E8E6E1] pl-4 font-mono font-medium text-[#111111]">
               GBP (£)
             </span>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-7 sm:px-8 sm:py-8">{children}</main>
       </div>
     </div>
   );

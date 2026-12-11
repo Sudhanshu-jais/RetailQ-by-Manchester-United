@@ -8,7 +8,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, Info } from 'lucide-react';
 import { ErrorPanel, LoadingPanel } from '../components/States';
 import { apiGet, formatCompactGBP, formatGBP } from '../lib/api';
 
@@ -77,15 +76,18 @@ export const SignalsPage: React.FC = () => {
   }, [zThreshold]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <div className="flex items-center gap-2.5 text-xs">
-          <Activity className="h-4 w-4 text-indigo-600" />
-          <span className="font-semibold text-slate-800">Modified Z-Score Sensitivity</span>
-          <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-slate-700">|Z| ≥ {zThreshold.toFixed(1)}</span>
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E8E6E1] bg-white p-5">
+        <div className="flex items-center gap-3 text-xs">
+          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#77746F]">
+            Modified Z-Score Threshold
+          </span>
+          <span className="border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-0.5 font-mono text-[#111111]">
+            |Z| ≥ {zThreshold.toFixed(1)}
+          </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[11px] text-slate-500">More sensitive (2.0)</span>
+          <span className="text-[11px] text-[#77746F]">Sensitive (2.0)</span>
           <input
             type="range"
             min={2.0}
@@ -93,35 +95,33 @@ export const SignalsPage: React.FC = () => {
             step={0.2}
             value={zThreshold}
             onChange={(e) => setZThreshold(Number(e.target.value))}
-            className="w-40 accent-indigo-600"
+            className="w-40 accent-[#111111]"
           />
-          <span className="text-[11px] text-slate-500">Strict (4.5)</span>
+          <span className="text-[11px] text-[#77746F]">Strict (4.5)</span>
         </div>
       </div>
 
-      {loading && <LoadingPanel label="Scanning weekly series, cancellations, and country shifts..." />}
+      {loading && <LoadingPanel label="Running statistical and Isolation Forest anomaly checks..." />}
       {error && <ErrorPanel message={error} onRetry={load} />}
 
       {!loading && !error && data && (
         <>
-          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-            <div>
-              <strong>{data.method.algorithm}:</strong> {data.method.false_positive_control} {data.method.disclaimer}
-            </div>
+          <div className="border border-[#E8E6E1] bg-white p-4 text-xs text-[#77746F]">
+            <strong className="text-[#111111]">{data.method.algorithm}: </strong>
+            {data.method.false_positive_control} {data.method.disclaimer}
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-sm font-semibold text-slate-900">Weekly Net Revenue Monitor</h2>
-            <p className="mb-4 text-xs text-slate-500">Full weeks (≥30 invoices) tracked for revenue &amp; cancellation anomalies</p>
+          <div className="border border-[#E8E6E1] bg-white p-6">
+            <h2 className="font-display text-sm font-semibold text-[#111111]">Weekly Net Revenue Monitor</h2>
+            <p className="mb-5 text-xs text-[#77746F]">Full weeks (≥30 fulfilled invoices) evaluated for statistical deviation</p>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.weekly_monitor}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                  <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#64748B' }} minTickGap={24} />
-                  <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(v: number) => formatCompactGBP(v)} />
-                  <Tooltip formatter={(val: unknown) => formatGBP(Number(val))} />
-                  <Line type="monotone" dataKey="net_value_gbp" name="Weekly Net (£)" stroke="#4F46E5" strokeWidth={2} dot={false} />
+                  <CartesianGrid strokeDasharray="2 2" stroke="#E8E6E1" vertical={false} />
+                  <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#77746F' }} axisLine={{ stroke: '#E8E6E1' }} tickLine={false} minTickGap={24} />
+                  <YAxis tick={{ fontSize: 11, fill: '#77746F' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => formatCompactGBP(v)} />
+                  <Tooltip formatter={(val: unknown) => formatGBP(Number(val))} contentStyle={{ fontSize: 12, borderRadius: 0, borderColor: '#242424' }} />
+                  <Line type="monotone" dataKey="net_value_gbp" name="Weekly Net (£)" stroke="#111111" strokeWidth={1.75} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -129,27 +129,23 @@ export const SignalsPage: React.FC = () => {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {data.signals.map((sig) => (
-              <div key={sig.id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700">
+              <div key={sig.id} className="border border-[#E8E6E1] bg-white p-5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#E8E6E1] pb-2.5">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#77746F]">
                     {sig.category}
                   </span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                      sig.severity === 'high' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'
-                    }`}
-                  >
+                  <span className={`font-mono text-[10px] uppercase ${sig.severity === 'high' ? 'text-[#9E3B3B]' : 'text-[#77746F]'}`}>
                     {sig.severity}
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-semibold text-slate-900">{sig.what_was_unusual}</p>
-                <div className="mt-2 space-y-1 text-xs text-slate-600">
-                  <div><strong>Baseline:</strong> {sig.baseline}</div>
-                  <div><strong>Deviation:</strong> <span className="font-mono text-slate-900">{sig.deviation}</span></div>
-                  <div><strong>Why investigate:</strong> {sig.why_investigate}</div>
+                <p className="mt-3 text-xs font-semibold text-[#111111]">{sig.what_was_unusual}</p>
+                <div className="mt-2.5 space-y-1 text-xs text-[#77746F]">
+                  <div><strong className="text-[#242424]">Baseline:</strong> {sig.baseline}</div>
+                  <div><strong className="text-[#242424]">Deviation:</strong> <span className="font-mono text-[#111111]">{sig.deviation}</span></div>
+                  <div><strong className="text-[#242424]">Investigation note:</strong> {sig.why_investigate}</div>
                 </div>
                 {sig.supporting_records.length > 0 && (
-                  <div className="mt-3 rounded-lg bg-slate-50 p-2.5 font-mono text-[11px] text-slate-700">
+                  <div className="mt-3 border border-[#E8E6E1] bg-[#F5F4F0] p-2.5 font-mono text-[11px] text-[#242424]">
                     {sig.supporting_records.map((rec, i) => (
                       <div key={i} className="truncate">
                         {Object.entries(rec).map(([k, v]) => `${k}=${v}`).join(' · ')}
@@ -162,41 +158,38 @@ export const SignalsPage: React.FC = () => {
           </div>
 
           {data.isolation_forest && (
-            <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
-                <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
-                    Locally Trained Isolation Forest — Multivariate Weekly Anomalies ({data.isolation_forest.anomaly_count} flagged)
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    {data.isolation_forest.algorithm} · Features: {data.isolation_forest.features.join(', ')} · Artifact:{' '}
-                    <code className="font-mono">{data.isolation_forest.artifact_path}</code>
-                  </p>
-                </div>
+            <div className="border border-[#E8E6E1] bg-white">
+              <div className="border-b border-[#E8E6E1] px-6 py-4">
+                <h2 className="font-display text-sm font-semibold text-[#111111]">
+                  Locally Trained Isolation Forest — Multivariate Anomalies ({data.isolation_forest.anomaly_count} weeks)
+                </h2>
+                <p className="mt-0.5 text-xs text-[#77746F]">
+                  {data.isolation_forest.algorithm} · Features: {data.isolation_forest.features.join(', ')}
+                </p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+                  <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">
                     <tr>
-                      <th className="px-4 py-2.5">Week Start</th>
-                      <th className="px-4 py-2.5 text-right">IF Score</th>
-                      <th className="px-4 py-2.5 text-right">Net Value</th>
-                      <th className="px-4 py-2.5 text-right">Cancel Rate</th>
-                      <th className="px-4 py-2.5 text-right">Invoices</th>
-                      <th className="px-4 py-2.5 text-right">AOV</th>
-                      <th className="px-4 py-2.5 text-right">WoW %</th>
+                      <th className="px-5 py-3">Week Start</th>
+                      <th className="px-5 py-3 text-right">IF Score</th>
+                      <th className="px-5 py-3 text-right">Net Value</th>
+                      <th className="px-5 py-3 text-right">Cancel Rate</th>
+                      <th className="px-5 py-3 text-right">Invoices</th>
+                      <th className="px-5 py-3 text-right">AOV</th>
+                      <th className="px-5 py-3 text-right">WoW %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-mono">
+                  <tbody className="divide-y divide-[#E8E6E1] font-mono tabular-nums">
                     {data.isolation_forest.anomalies.map((a) => (
-                      <tr key={a.week} className="hover:bg-slate-50">
-                        <td className="px-4 py-2 font-semibold text-slate-900">{a.week}</td>
-                        <td className="px-4 py-2 text-right text-rose-600">{a.anomaly_score.toFixed(4)}</td>
-                        <td className="px-4 py-2 text-right">{formatGBP(a.net_value_gbp)}</td>
-                        <td className="px-4 py-2 text-right">{a.cancel_rate_pct.toFixed(2)}%</td>
-                        <td className="px-4 py-2 text-right">{a.invoices}</td>
-                        <td className="px-4 py-2 text-right">{formatGBP(a.aov_gbp)}</td>
-                        <td className="px-4 py-2 text-right">{a.wow_pct > 0 ? `+${a.wow_pct}%` : `${a.wow_pct}%`}</td>
+                      <tr key={a.week} className="hover:bg-[#F5F4F0]/60">
+                        <td className="px-5 py-2.5 font-semibold text-[#111111]">{a.week}</td>
+                        <td className="px-5 py-2.5 text-right text-[#9E3B3B]">{a.anomaly_score.toFixed(4)}</td>
+                        <td className="px-5 py-2.5 text-right">{formatGBP(a.net_value_gbp)}</td>
+                        <td className="px-5 py-2.5 text-right">{a.cancel_rate_pct.toFixed(2)}%</td>
+                        <td className="px-5 py-2.5 text-right">{a.invoices}</td>
+                        <td className="px-5 py-2.5 text-right">{formatGBP(a.aov_gbp)}</td>
+                        <td className="px-5 py-2.5 text-right">{a.wow_pct > 0 ? `+${a.wow_pct}%` : `${a.wow_pct}%`}</td>
                       </tr>
                     ))}
                   </tbody>
