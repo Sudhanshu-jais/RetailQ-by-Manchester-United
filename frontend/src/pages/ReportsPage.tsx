@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { ErrorPanel, LoadingPanel } from '../components/States';
-import { apiGet, formatGBP, formatNum } from '../lib/api';
+import { API_BASE, apiGet, formatGBP, formatNum, type DatasetMode } from '../lib/api';
 import type { FilterOptions } from '../types/api';
 
 interface ReportResponse {
@@ -44,17 +44,21 @@ interface ReportResponse {
   limitations: string[];
 }
 
-export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filters }) => {
+export const ReportsPage: React.FC<{ dataset: DatasetMode; filters: FilterOptions | null }> = ({ dataset, filters }) => {
   const [question, setQuestion] = useState(
-    'Why did net merchandise sales change between Sep–Nov 2010 and Sep–Nov 2011, and how do cleaning choices affect the answer?'
+    dataset === 'novamart'
+      ? 'How did NovaMart perform in 2025, and which products are growing?'
+      : 'Why did net merchandise sales change between Sep–Nov 2010 and Sep–Nov 2011, and how do cleaning choices affect the answer?'
   );
-  const [pAStart, setPAStart] = useState('2010-09-01');
-  const [pAEnd, setPAEnd] = useState('2010-11-30');
-  const [pBStart, setPBStart] = useState('2011-09-01');
-  const [pBEnd, setPBEnd] = useState('2011-11-30');
+  const [pAStart, setPAStart] = useState(dataset === 'novamart' ? '2025-01-01' : '2010-09-01');
+  const [pAEnd, setPAEnd] = useState(dataset === 'novamart' ? '2025-06-30' : '2010-11-30');
+  const [pBStart, setPBStart] = useState(dataset === 'novamart' ? '2025-07-01' : '2011-09-01');
+  const [pBEnd, setPBEnd] = useState(dataset === 'novamart' ? '2025-12-31' : '2011-11-30');
   const [country, setCountry] = useState('ALL');
   const [stockCode, setStockCode] = useState('ALL');
-  const [forecastTarget, setForecastTarget] = useState<'net_value_gbp' | 'units_net'>('net_value_gbp');
+  const [forecastTarget, setForecastTarget] = useState<'net_value_gbp' | 'units_net' | 'daily' | 'weekly'>(
+    dataset === 'novamart' ? 'daily' : 'net_value_gbp'
+  );
 
   const [showTopProducts, setShowTopProducts] = useState(true);
   const [showAudit, setShowAudit] = useState(true);
@@ -93,6 +97,7 @@ export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filte
 
   const exportUrl = (fmt: 'csv' | 'pdf') => {
     const params = new URLSearchParams({
+      dataset,
       format: fmt,
       question,
       period_a_start: pAStart,
@@ -103,7 +108,7 @@ export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filte
     });
     if (country !== 'ALL') params.set('country', country);
     if (stockCode !== 'ALL') params.set('stock_code', stockCode);
-    return `/api/reports/export?${params.toString()}`;
+    return `${API_BASE}/api/reports/export?${params.toString()}`;
   };
 
   return (
@@ -112,9 +117,9 @@ export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filte
       <div className="border border-[#E8E6E1] bg-white p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-sm font-semibold text-[#111111]">Custom Executive Report Builder</h2>
+            <h2 className="font-display text-sm font-semibold text-[#111111]">Custom Meeting Report</h2>
             <p className="text-xs text-[#77746F]">
-              Configure custom date periods, country, product SKU, and forecast target before exporting
+              Pick your own dates, country, or product below, then download a ready-to-share CSV or PDF
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -199,8 +204,17 @@ export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filte
               onChange={(e) => setForecastTarget(e.target.value as typeof forecastTarget)}
               className="w-full border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-2 text-xs text-[#111111]"
             >
-              <option value="net_value_gbp">Forecast Target: Weekly Net Value (£)</option>
-              <option value="units_net">Forecast Target: Weekly Net Units</option>
+              {dataset === 'novamart' ? (
+                <>
+                  <option value="daily">Forecast Horizon: Daily Sales (£)</option>
+                  <option value="weekly">Forecast Horizon: Weekly Sales (£)</option>
+                </>
+              ) : (
+                <>
+                  <option value="net_value_gbp">Forecast Target: Weekly Net Value (£)</option>
+                  <option value="units_net">Forecast Target: Weekly Net Units</option>
+                </>
+              )}
             </select>
           </div>
         </div>
@@ -270,11 +284,11 @@ export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filte
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
-                      <th className="px-4 py-2.5">SKU</th>
-                      <th className="px-4 py-2.5">Description</th>
-                      <th className="px-4 py-2.5 text-right">Net Value</th>
-                      <th className="px-4 py-2.5 text-right">Net Units</th>
-                      <th className="px-4 py-2.5 text-right">Invoices</th>
+                      <th className="px-4 py-2.5">Product</th>
+                      <th className="px-4 py-2.5">Product Name</th>
+                      <th className="px-4 py-2.5 text-right">Amount Paid</th>
+                      <th className="px-4 py-2.5 text-right">Items Bought</th>
+                      <th className="px-4 py-2.5 text-right">Orders</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8E6E1] tabular-nums">
@@ -324,26 +338,26 @@ export const ReportsPage: React.FC<{ filters: FilterOptions | null }> = ({ filte
           {showForecast && (
             <div>
               <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#77746F]">
-                Forecast Benchmark ({data.forecast_evaluation.target})
+                How Well Expected Sales Worked ({data.forecast_evaluation.target})
               </h4>
               <p className="mb-2.5 text-xs text-[#242424]">{data.forecast_evaluation.verdict}</p>
               <div className="overflow-x-auto border border-[#E8E6E1]">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
-                      <th className="px-4 py-2.5">Model</th>
-                      <th className="px-4 py-2.5 text-right">MAE</th>
-                      <th className="px-4 py-2.5 text-right">RMSE</th>
-                      <th className="px-4 py-2.5 text-right">MAPE %</th>
+                      <th className="px-4 py-2.5">Prediction Method</th>
+                      <th className="px-4 py-2.5 text-right">Average Prediction Error</th>
+                      <th className="px-4 py-2.5 text-right">Overall Prediction Error</th>
+                      <th className="px-4 py-2.5 text-right">Typical % Off</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8E6E1] tabular-nums">
                     {data.forecast_evaluation.models.map((m) => (
                       <tr key={m.name}>
                         <td className="px-4 py-2 text-[#111111]">{m.name}</td>
-                        <td className="px-4 py-2 text-right font-mono">{formatNum(Math.round(m.mae))}</td>
-                        <td className="px-4 py-2 text-right font-mono">{formatNum(Math.round(m.rmse))}</td>
-                        <td className="px-4 py-2 text-right font-mono">{m.mape_pct.toFixed(2)}%</td>
+                        <td className="px-4 py-2 text-right font-mono">{formatGBP(m.mae)}</td>
+                        <td className="px-4 py-2 text-right font-mono">{formatGBP(m.rmse)}</td>
+                        <td className="px-4 py-2 text-right font-mono">{m.mape_pct.toFixed(1)}%</td>
                       </tr>
                     ))}
                   </tbody>

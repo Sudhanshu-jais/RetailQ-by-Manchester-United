@@ -122,10 +122,10 @@ export const BasketPage: React.FC = () => {
         <>
           <div className="border border-[#E8E6E1] bg-white p-6">
             <h2 className="font-display text-sm font-semibold text-[#111111]">
-              Top Bundle Candidates by Lift Multiplier
+              Best Bundle Pairs (How Much More Likely Than Chance)
             </h2>
             <p className="mb-5 text-xs text-[#77746F]">
-              Lift &gt; 1.0x indicates items co-occur more frequently than independent baseline probability
+              Longer bars show product pairs that shoppers add to the same cart most strongly
             </p>
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -134,10 +134,13 @@ export const BasketPage: React.FC = () => {
                   <XAxis dataKey="pair" tick={{ fontSize: 11, fill: '#242424' }} axisLine={{ stroke: '#E8E6E1' }} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: '#77746F' }} axisLine={false} tickLine={false} />
                   <Tooltip contentStyle={{ fontSize: 12, borderRadius: 0, borderColor: '#242424' }} />
-                  <Bar dataKey="lift" name="Lift (x)" fill="#111111" />
+                  <Bar dataKey="lift" name="Bundle Strength (x)" fill="#111111" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <p className="mt-3 text-[11px] text-[#77746F]">
+              For example, 5x means customers buy those two items together 5 times more often than random shopping.
+            </p>
           </div>
 
           <div className="border border-[#E8E6E1] bg-white">
@@ -155,13 +158,13 @@ export const BasketPage: React.FC = () => {
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">
                   <tr>
-                    <th className="px-5 py-3">Antecedent (If Bought)</th>
+                    <th className="px-5 py-3">If Customer Buys</th>
                     <th className="px-2 py-3"></th>
-                    <th className="px-5 py-3">Consequent (Also Bought)</th>
-                    <th className="px-5 py-3 text-right">Co-Invoices</th>
-                    <th className="px-5 py-3 text-right">Support</th>
-                    <th className="px-5 py-3 text-right">Confidence</th>
-                    <th className="px-5 py-3 text-right">Lift</th>
+                    <th className="px-5 py-3">They Also Buy</th>
+                    <th className="px-5 py-3 text-right">Orders Together</th>
+                    <th className="px-5 py-3 text-right">% of All Orders</th>
+                    <th className="px-5 py-3 text-right">How Often Together</th>
+                    <th className="px-5 py-3 text-right">Bundle Strength</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E8E6E1]">

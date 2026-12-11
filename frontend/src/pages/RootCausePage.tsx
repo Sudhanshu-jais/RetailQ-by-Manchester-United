@@ -12,19 +12,20 @@ import {
 } from 'recharts';
 import { KpiCard } from '../components/KpiCard';
 import { ErrorPanel, LoadingPanel } from '../components/States';
-import { apiGet, formatCompactGBP, formatGBP } from '../lib/api';
+import { apiGet, formatCompactGBP, formatGBP, type DatasetMode } from '../lib/api';
 import type { FilterOptions, RootCauseResponse } from '../types/api';
 
 interface RootCausePageProps {
+  dataset: DatasetMode;
   filters: FilterOptions | null;
   initialStockCode?: string;
 }
 
-export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialStockCode }) => {
-  const [pAStart, setPAStart] = useState('2010-09-01');
-  const [pAEnd, setPAEnd] = useState('2010-11-30');
-  const [pBStart, setPBStart] = useState('2011-09-01');
-  const [pBEnd, setPBEnd] = useState('2011-11-30');
+export const RootCausePage: React.FC<RootCausePageProps> = ({ dataset, filters, initialStockCode }) => {
+  const [pAStart, setPAStart] = useState(dataset === 'novamart' ? '2025-01-01' : '2010-09-01');
+  const [pAEnd, setPAEnd] = useState(dataset === 'novamart' ? '2025-06-30' : '2010-11-30');
+  const [pBStart, setPBStart] = useState(dataset === 'novamart' ? '2025-07-01' : '2011-09-01');
+  const [pBEnd, setPBEnd] = useState(dataset === 'novamart' ? '2025-12-31' : '2011-11-30');
   const [country, setCountry] = useState('ALL');
   const [stockCode, setStockCode] = useState(initialStockCode || 'ALL');
 
@@ -161,33 +162,33 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <KpiCard
-              label="Period A Net Value"
+              label="First Period Sales"
               value={formatCompactGBP(data.period_a_summary.net_value_gbp)}
-              subtext={`${data.period_a_summary.invoices.toLocaleString()} invoices · Avg £${data.period_a_summary.avg_unit_price_gbp.toFixed(2)}/unit`}
+              subtext={`${data.period_a_summary.invoices.toLocaleString('en-IN')} orders · Avg ${formatGBP(data.period_a_summary.avg_unit_price_gbp)}/item`}
             />
             <KpiCard
-              label="Period B Net Value"
+              label="Second Period Sales"
               value={formatCompactGBP(data.period_b_summary.net_value_gbp)}
-              subtext={`${data.period_b_summary.invoices.toLocaleString()} invoices · Avg £${data.period_b_summary.avg_unit_price_gbp.toFixed(2)}/unit`}
+              subtext={`${data.period_b_summary.invoices.toLocaleString('en-IN')} orders · Avg ${formatGBP(data.period_b_summary.avg_unit_price_gbp)}/item`}
             />
             <KpiCard
-              label="Net Change (B − A)"
+              label="Total Sales Change"
               value={`${data.headline.net_delta_gbp >= 0 ? '+' : ''}${formatCompactGBP(data.headline.net_delta_gbp)}`}
-              subtext={`${data.headline.net_delta_pct >= 0 ? '+' : ''}${data.headline.net_delta_pct}% vs Period A`}
+              subtext={`${data.headline.net_delta_pct >= 0 ? '+' : ''}${data.headline.net_delta_pct}% vs first period`}
               tone={data.headline.net_delta_gbp >= 0 ? 'positive' : 'negative'}
             />
             <KpiCard
-              label="Cancellation Rate Shift"
+              label="Cancelled Share Shift"
               value={`${data.period_a_summary.cancellation_rate_pct}% → ${data.period_b_summary.cancellation_rate_pct}%`}
-              subtext={`Net cancellation effect: ${formatGBP(data.decomposition.cancellation_effect_gbp)}`}
+              subtext={`Saved/lost from returns: ${formatGBP(data.decomposition.cancellation_effect_gbp)}`}
             />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="border border-[#E8E6E1] bg-white p-6">
-              <h2 className="font-display text-sm font-semibold text-[#111111]">Revenue Change Attribution (GBP)</h2>
+              <h2 className="font-display text-sm font-semibold text-[#111111]">What Drove the Sales Change? (₹)</h2>
               <p className="mb-5 text-xs text-[#77746F]">
-                Exact midpoint decomposition: Volume + Price + Cancellation Shift = Net Change
+                Shows how much came from selling more items, charging higher prices, or fewer returns
               </p>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -212,7 +213,7 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
 
             <div className="flex flex-col justify-between border border-[#E8E6E1] bg-white p-6">
               <div>
-                <h2 className="font-display text-sm font-semibold text-[#111111]">Evidence-Backed Diagnosis</h2>
+                <h2 className="font-display text-sm font-semibold text-[#111111]">Simple Summary of What Happened</h2>
                 <ul className="mt-4 space-y-3 text-xs leading-relaxed text-[#242424]">
                   {data.findings.map((f, i) => (
                     <li key={i} className="border-l-2 border-[#E8E6E1] pl-3">
@@ -255,9 +256,9 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
-                      <th className="px-4 py-2.5">SKU</th>
-                      <th className="px-4 py-2.5">Description</th>
-                      <th className="px-4 py-2.5 text-right">Delta</th>
+                      <th className="px-4 py-2.5">Product</th>
+                      <th className="px-4 py-2.5">Product Name</th>
+                      <th className="px-4 py-2.5 text-right">Sales Change</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8E6E1]">
@@ -285,9 +286,9 @@ export const RootCausePage: React.FC<RootCausePageProps> = ({ filters, initialSt
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
-                      <th className="px-4 py-2.5">SKU</th>
-                      <th className="px-4 py-2.5">Description</th>
-                      <th className="px-4 py-2.5 text-right">Delta</th>
+                      <th className="px-4 py-2.5">Product</th>
+                      <th className="px-4 py-2.5">Product Name</th>
+                      <th className="px-4 py-2.5 text-right">Sales Change</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8E6E1]">

@@ -64,8 +64,8 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
   return (
     <div className="space-y-8">
       <div className="border-l-2 border-[#111111] bg-white px-5 py-3.5 text-xs text-[#242424] border-y border-r border-[#E8E6E1]">
-        <span className="font-semibold uppercase tracking-[0.12em] text-[#111111]">Hypothetical Counterfactual Notice: </span>
-        Simulated outcomes reflect historical what-if assumptions only—not actual performance or guaranteed future revenue.
+        <span className="font-semibold uppercase tracking-[0.12em] text-[#111111]">What-If Test (Not Real Future Sales): </span>
+        These numbers show what would have happened under your chosen rule—they are not guaranteed future sales or profit.
       </div>
 
       <div className="border border-[#E8E6E1] bg-white p-6 space-y-5">
@@ -144,7 +144,7 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
 
         {scenarioType === 'target_contribution' && (
           <div className="border-t border-[#E8E6E1] pt-4">
-            <label className="block text-xs font-medium text-[#242424]">Target Sales Uplift (GBP £)</label>
+            <label className="block text-xs font-medium text-[#242424]">Target Sales Goal (₹)</label>
             <input
               type="number"
               min={1000}
@@ -164,19 +164,19 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <KpiCard
-              label="Actual Historical Baseline"
+              label="Actual Sales"
               value={formatCompactGBP(data.baseline.net_value_gbp)}
-              subtext={`${formatNum(data.baseline.units_net)} actual net units`}
+              subtext={`${formatNum(data.baseline.units_net)} actual items sold`}
             />
             <KpiCard
-              label="Estimated Scenario Outcome"
+              label="What-If Sales"
               value={formatCompactGBP(data.simulated.net_value_gbp)}
-              subtext={`${formatNum(data.simulated.units_net)} estimated units (Hypothetical)`}
+              subtext={`${formatNum(data.simulated.units_net)} estimated items (What-If)`}
             />
             <KpiCard
-              label="Estimated Variance"
+              label="Difference"
               value={`${data.difference.net_value_gbp >= 0 ? '+' : ''}${formatGBP(data.difference.net_value_gbp)}`}
-              subtext={`${data.difference.net_value_pct >= 0 ? '+' : ''}${data.difference.net_value_pct}% vs actual baseline`}
+              subtext={`${data.difference.net_value_pct >= 0 ? '+' : ''}${data.difference.net_value_pct}% vs actual sales`}
               tone={data.difference.net_value_gbp >= 0 ? 'positive' : 'negative'}
             />
           </div>
@@ -190,11 +190,11 @@ export const SimulatorPage: React.FC<{ filters: FilterOptions | null }> = ({ fil
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] uppercase tracking-wider text-[#77746F]">
                     <tr>
-                      <th className="px-5 py-3">SKU</th>
-                      <th className="px-5 py-3">Description</th>
-                      <th className="px-5 py-3 text-right">Actual Baseline</th>
-                      <th className="px-5 py-3 text-right">Estimated Uplift</th>
-                      <th className="px-5 py-3 text-right">Required Growth</th>
+                      <th className="px-5 py-3">Product</th>
+                      <th className="px-5 py-3">Product Name</th>
+                      <th className="px-5 py-3 text-right">Actual Sales</th>
+                      <th className="px-5 py-3 text-right">Extra Sales Needed</th>
+                      <th className="px-5 py-3 text-right">Growth Needed</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8E6E1]">

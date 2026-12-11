@@ -1,0 +1,31 @@
+# Render Blueprint for RETAILIQ Backend API (Render Free Web Service + Supabase PostgreSQL)
+# Frontend is deployed separately on Vercel (rootDir: frontend) with VITE_API_BASE_URL pointing here.
+
+services:
+  - type: web
+    name: retailiq-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r requirements.txt &&
+      python -m backend.novamart_generator &&
+      python -m backend.novamart_ml
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: RETAILIQ_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Paste your Supabase PostgreSQL connection string (Transaction/Session Pooler URI)
+      - key: RETAILIQ_INTEGRATIONS_DIR
+        value: /tmp/retailiq_integrations
+      - key: RETAILIQ_ENCRYPTION_KEY
+        generateValue: true
+      - key: RETAILIQ_AUTH_SECRET
+        generateValue: true
+      - key: RETAILIQ_CORS_ORIGINS
+        sync: false # Set to your Vercel URL, e.g. https://retailiq.vercel.app

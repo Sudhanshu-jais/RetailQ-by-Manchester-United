@@ -1,0 +1,21 @@
+{
+  "dataset_id": "novamart",
+  "display_name": "Demo Store \u2014 NovaMart",
+  "is_synthetic_demo": true,
+  "seed": 42,
+  "generated_at": "2026-12-11T09:06:48.720434+00:00",
+  "date_range": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+  },
+  "counts": {
+    "customers": 500,
+    "products": 50,
+    "categories": 12,
+    "orders": 5000,
+    "completed_orders": 4657,
+    "cancelled_orders": 343,
+    "order_items": 10938
+  },
+  "notice": "SYNTHETIC DEMO DATA \u2014 Fictional NovaMart e-commerce records generated with fixed seed=42 for demonstration."
+}

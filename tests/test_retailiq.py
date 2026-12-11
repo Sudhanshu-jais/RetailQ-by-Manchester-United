@@ -91,31 +91,31 @@ def test_forecast_chronological_split():
 
 def test_api_endpoints_and_exports():
     assert client.get("/api/health").status_code == 200
-    assert client.get("/api/filters").status_code == 200
-    assert client.get("/api/overview").status_code == 200
-    assert client.get("/api/truth-engine").status_code == 200
-    assert client.get("/api/root-cause").status_code == 200
-    assert client.post("/api/simulator", json={"scenario_type": "volume_shift", "volume_change_pct": 10}).status_code == 200
-    assert client.get("/api/signals").status_code == 200
-    assert client.get("/api/customers").status_code == 200
-    assert client.get("/api/forecast").status_code == 200
-    basket_resp = client.get("/api/basket")
+    assert client.get("/api/filters?dataset=online_retail_ii").status_code == 200
+    assert client.get("/api/overview?dataset=online_retail_ii").status_code == 200
+    assert client.get("/api/truth-engine?dataset=online_retail_ii").status_code == 200
+    assert client.get("/api/root-cause?dataset=online_retail_ii").status_code == 200
+    assert client.post("/api/simulator", json={"dataset": "online_retail_ii", "scenario_type": "volume_shift", "volume_change_pct": 10}).status_code == 200
+    assert client.get("/api/signals?dataset=online_retail_ii").status_code == 200
+    assert client.get("/api/customers?dataset=online_retail_ii").status_code == 200
+    assert client.get("/api/forecast?dataset=online_retail_ii").status_code == 200
+    basket_resp = client.get("/api/basket?dataset=online_retail_ii")
     assert basket_resp.status_code == 200
     assert len(basket_resp.json()["rules"]) > 0
-    chat_resp = client.post("/api/chat", json={"question": "How did Germany perform?"})
+    chat_resp = client.post("/api/chat", json={"dataset": "online_retail_ii", "question": "How did Germany perform?"})
     assert chat_resp.status_code == 200
     assert "Germany" in chat_resp.json()["answer"]
     assert chat_resp.json()["redirect"]["tab"] == "overview"
-    hi_prod = client.post("/api/chat", json={"question": "Which product has the highest sale?"})
+    hi_prod = client.post("/api/chat", json={"dataset": "online_retail_ii", "question": "Which product has the highest sale?"})
     assert hi_prod.status_code == 200
     assert hi_prod.json()["intent"] == "ranking_product"
-    hi_month = client.post("/api/chat", json={"question": "Which month had the highest sale?"})
+    hi_month = client.post("/api/chat", json={"dataset": "online_retail_ii", "question": "Which month had the highest sale?"})
     assert hi_month.status_code == 200
     assert hi_month.json()["intent"] == "ranking_month"
-    yr_resp = client.post("/api/chat", json={"question": "What were sales in 2011?"})
+    yr_resp = client.post("/api/chat", json={"dataset": "online_retail_ii", "question": "What were sales in 2011?"})
     assert yr_resp.status_code == 200
     assert yr_resp.json()["intent"] == "period_lookup"
-    grow_resp = client.post("/api/chat", json={"question": "i am asking how can i increase"})
+    grow_resp = client.post("/api/chat", json={"dataset": "online_retail_ii", "question": "i am asking how can i increase"})
     assert grow_resp.status_code == 200
     assert grow_resp.json()["intent"] == "growth_advice"
     for q_text, expected_intent in [
@@ -128,9 +128,44 @@ def test_api_endpoints_and_exports():
         ("What is my profit?", "scope_limitation"),
         ("tell me the most commen complain", "complaints"),
     ]:
-        r = client.post("/api/chat", json={"question": q_text})
+        r = client.post("/api/chat", json={"dataset": "online_retail_ii", "question": q_text})
         assert r.status_code == 200
         assert r.json()["intent"] == expected_intent
+
+
+def test_novamart_isolation_calculations_and_ml():
+    from pathlib import Path
+    from backend.analytics.novamart_service import get_novamart_overview, get_novamart_forecast
+
+    ov = get_novamart_overview()
+    assert ov["is_synthetic_demo"] is True
+    k = ov["kpis"]
+    assert k["total_orders"] == 5000
+    assert k["invoice_count"] + k["cancellation_invoices"] == 5000
+    assert abs((k["gross_sales_value"] - k["discounts_total"]) - k["net_transaction_value"]) < 1.0
+    assert len(ov["categories"]) == 12
+
+    # Ensure strict isolation between NovaMart and Online Retail II
+    nm_api = client.get("/api/overview?dataset=novamart").json()
+    orig_api = client.get("/api/overview?dataset=online_retail_ii").json()
+    assert nm_api["kpis"]["net_transaction_value"] != orig_api["kpis"]["net_transaction_value"]
+    assert nm_api["kpis"]["invoice_count"] < 5000
+    assert orig_api["kpis"]["invoice_count"] > 30000
+
+    # NovaMart ML artifacts and chronological evaluation
+    fc = get_novamart_forecast("daily")
+    assert fc["is_synthetic_demo"] is True
+    assert Path(fc["artifact_path"]).exists()
+    assert len(fc["product_demand"]["growing_products"]) > 0
+    assert len(fc["product_demand"]["declining_products"]) > 0
+
+    # NovaMart PDF & Chat
+    pdf_nm = client.get("/api/reports/export?dataset=novamart&format=pdf")
+    assert pdf_nm.status_code == 200
+    assert pdf_nm.content.startswith(b"%PDF")
+    chat_nm = client.post("/api/chat", json={"dataset": "novamart", "question": "How did NovaMart perform?"})
+    assert chat_nm.status_code == 200
+    assert "NovaMart" in chat_nm.json()["answer"]
     assert client.get("/api/reports").status_code == 200
 
     csv_resp = client.get("/api/reports/export?format=csv")

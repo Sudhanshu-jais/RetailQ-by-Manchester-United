@@ -35,7 +35,7 @@ export const TruthEnginePage: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="border border-[#E8E6E1] bg-white p-6">
           <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77746F]">
-            Structural Data Quality Score
+            Data Health Score
           </div>
           <div className="font-display mt-3 flex items-baseline gap-2">
             <span className="text-4xl font-semibold tracking-tight text-[#111111] tabular-nums">
@@ -44,10 +44,10 @@ export const TruthEnginePage: React.FC = () => {
             <span className="text-sm text-[#77746F]">/ 100</span>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-[#77746F]">
-            {data.data_quality.formula_description}
+            Measures how complete, duplicate-free, and valid the sales file is after cleaning.
           </p>
           <p className="mt-3 border-t border-[#E8E6E1] pt-3 text-[11px] text-[#77746F]">
-            Note: A high structural score measures completeness and deduplication—it does not guarantee external accounting parity.
+            Note: A high score means the file is clean and deduplicated—it does not replace a full financial audit.
           </p>
         </div>
 
@@ -90,29 +90,29 @@ export const TruthEnginePage: React.FC = () => {
       {/* Cleaning Impact Proof */}
       <div className="border border-[#E8E6E1] bg-white p-6">
         <h2 className="font-display text-sm font-semibold text-[#111111]">
-          Reconciliation Proof: Where Cleaning Alters the Ranking
+          Proof: Why Cleaning Changes the Answer
         </h2>
         <p className="mt-1 text-xs text-[#77746F]">
-          Gross sales without cancellation matching falsely elevate single-invoice bulk reversals to top-selling positions.
+          If you ignore cancellations, two huge orders cancelled within 15 minutes falsely look like your #1 and #2 bestsellers.
         </p>
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.cleaning_impact_examples.reversal_spotlights.map((item) => (
             <div key={item.stock_code} className="border border-[#E8E6E1] bg-[#F5F4F0] p-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-[#111111]">SKU {item.stock_code}</span>
+                <span className="font-mono text-xs font-semibold text-[#111111]">Product {item.stock_code}</span>
                 <span className="font-mono text-[11px] font-medium text-[#9E3B3B]">
-                  -{formatGBP(item.difference_gbp)} reversed
+                  -{formatGBP(item.difference_gbp)} cancelled
                 </span>
               </div>
               <div className="mt-1 text-xs text-[#242424]">{item.description}</div>
               <div className="mt-4 flex items-center gap-4 border-t border-[#E8E6E1] pt-3 text-xs">
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#77746F]">Uncleaned Gross</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#77746F]">Total Before Returns</div>
                   <div className="font-mono font-medium text-[#242424] tabular-nums">{formatGBP(item.gross_uncleaned_gbp)}</div>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-[#A69F92]" />
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-[#77746F]">True Net Merchandise</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[#77746F]">Amount Paid (Real Sales)</div>
                   <div className="font-mono font-semibold text-[#2E6F5E] tabular-nums">{formatGBP(item.net_after_cancellations_gbp)}</div>
                 </div>
               </div>
@@ -124,21 +124,21 @@ export const TruthEnginePage: React.FC = () => {
       {/* Before vs After Reconciliation Table */}
       <div className="border border-[#E8E6E1] bg-white">
         <div className="border-b border-[#E8E6E1] px-6 py-4">
-          <h2 className="font-display text-sm font-semibold text-[#111111]">Before vs. After Reconciliation Ledger</h2>
+          <h2 className="font-display text-sm font-semibold text-[#111111]">Before vs. After Cleaning Summary</h2>
           <p className="text-xs text-[#77746F]">
-            Raw workbook ({formatNum(data.raw_meta.raw_total_rows)} rows) vs. Clean All vs. Clean Merchandise
+            Raw file ({formatNum(data.raw_meta.raw_total_rows)} rows) compared against cleaned records
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">
               <tr>
-                <th className="px-5 py-3">Metric</th>
+                <th className="px-5 py-3">Measure</th>
                 <th className="px-5 py-3">Unit</th>
-                <th className="px-5 py-3 text-right">Raw Workbook</th>
-                <th className="px-5 py-3 text-right">Clean (All)</th>
-                <th className="px-5 py-3 text-right">Clean Merchandise</th>
-                <th className="px-5 py-3 text-right">Delta (Raw → Merch)</th>
+                <th className="px-5 py-3 text-right">Raw File</th>
+                <th className="px-5 py-3 text-right">After Cleaning</th>
+                <th className="px-5 py-3 text-right">Product Sales Only</th>
+                <th className="px-5 py-3 text-right">Difference</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E8E6E1]">

@@ -9,10 +9,12 @@ import {
   ShieldCheck,
   Sliders,
   Sparkles,
+  Store,
   TrendingUp,
   Users,
   X,
 } from 'lucide-react';
+import type { ConnectedStoreSummary } from '../pages/StoreConnectionsPage';
 
 export type NavTab =
   | 'command'
@@ -24,29 +26,44 @@ export type NavTab =
   | 'signals'
   | 'customers'
   | 'forecast'
-  | 'reports';
+  | 'reports'
+  | 'connections';
+
+import type { DatasetMode } from '../lib/api';
 
 interface LayoutProps {
   activeTab: NavTab;
   onSelectTab: (tab: NavTab) => void;
+  dataset: DatasetMode;
+  onSelectDataset: (ds: DatasetMode) => void;
+  liveStores?: ConnectedStoreSummary[];
   dqScore?: number;
   children: React.ReactNode;
 }
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'command', label: 'Decision Center', icon: Sparkles },
-  { id: 'overview', label: 'Executive Overview', icon: BarChart3 },
-  { id: 'truth', label: 'Truth Engine', icon: ShieldCheck },
-  { id: 'investigate', label: 'Root Cause', icon: GitCompare },
-  { id: 'basket', label: 'Market Basket', icon: Layers },
-  { id: 'simulator', label: 'Decision Simulator', icon: Sliders },
-  { id: 'signals', label: 'Silent Signals', icon: Activity },
-  { id: 'customers', label: 'Customer Intel', icon: Users },
-  { id: 'forecast', label: 'Forecast Lab', icon: TrendingUp },
-  { id: 'reports', label: 'Executive Reports', icon: FileText },
+  { id: 'command', label: 'Home & Q&A', icon: Sparkles },
+  { id: 'overview', label: 'Sales Overview', icon: BarChart3 },
+  { id: 'truth', label: 'Data Cleaning', icon: ShieldCheck },
+  { id: 'investigate', label: 'Why Sales Changed', icon: GitCompare },
+  { id: 'basket', label: 'Bought Together', icon: Layers },
+  { id: 'simulator', label: 'What-If Planner', icon: Sliders },
+  { id: 'signals', label: 'Unusual Activity', icon: Activity },
+  { id: 'customers', label: 'Customer Loyalty', icon: Users },
+  { id: 'forecast', label: 'Expected Sales', icon: TrendingUp },
+  { id: 'reports', label: 'Download Reports', icon: FileText },
+  { id: 'connections', label: 'Store Connections', icon: Store },
 ];
 
-export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, dqScore, children }) => {
+export const Layout: React.FC<LayoutProps> = ({
+  activeTab,
+  onSelectTab,
+  dataset,
+  onSelectDataset,
+  liveStores = [],
+  dqScore,
+  children,
+}) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const navContent = (
@@ -111,7 +128,11 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, dqScore,
           </span>
         </div>
         <p className="mt-2 leading-relaxed text-[10px] text-[#77746F]">
-          UCI Online Retail II (2009–2011). Excludes COGS, inventory, and cash-flow records.
+          {dataset.startsWith('live:')
+            ? 'Live Store Sync (Read-Only). Sales is not profit; no stock counts.'
+            : dataset === 'novamart'
+            ? 'NovaMart Demo (2025 Synthetic). Sales is not profit; no stock counts.'
+            : 'UCI Online Retail II (2009–2011). Excludes COGS, inventory, and cash-flow.'}
         </p>
       </div>
     </div>
@@ -149,10 +170,28 @@ export const Layout: React.FC<LayoutProps> = ({ activeTab, onSelectTab, dqScore,
               </h1>
             </div>
           </div>
-          <div className="flex items-center gap-4 text-[11px] text-[#77746F]">
-            <span className="hidden sm:inline">UCI Online Retail II · 2009–2011</span>
-            <span className="border-l border-[#E8E6E1] pl-4 font-mono font-medium text-[#111111]">
-              GBP (£)
+          <div className="flex items-center gap-3 text-[11px] text-[#77746F]">
+            <div className="flex items-center gap-2">
+              <span className="hidden text-[10px] uppercase tracking-[0.12em] sm:inline">Dataset:</span>
+              <select
+                value={dataset}
+                onChange={(e) => onSelectDataset(e.target.value as DatasetMode)}
+                aria-label="Dataset selector"
+                className="border border-[#E8E6E1] bg-[#F5F4F0] px-2.5 py-1 text-xs font-medium text-[#111111] focus:border-[#111111] focus:outline-none"
+              >
+                <option value="novamart">Demo Store — NovaMart (Default)</option>
+                <option value="online_retail_ii">Original Dataset — Online Retail II</option>
+                {liveStores
+                  .filter((s) => s.status !== 'disconnected')
+                  .map((s) => (
+                    <option key={s.id} value={`live:${s.id}`}>
+                      Live Store — {s.store_name} ({s.platform})
+                    </option>
+                  ))}
+              </select>
+            </div>
+            <span className="hidden border-l border-[#E8E6E1] pl-3 font-mono font-medium text-[#111111] sm:inline">
+              INR (₹)
             </span>
           </div>
         </header>

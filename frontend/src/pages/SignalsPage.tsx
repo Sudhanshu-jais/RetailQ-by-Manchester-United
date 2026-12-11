@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { ErrorPanel, LoadingPanel } from '../components/States';
-import { apiGet, formatCompactGBP, formatGBP } from '../lib/api';
+import { apiGet, formatCompactGBP, formatDateReadable, formatGBP } from '../lib/api';
 
 interface SignalsResponse {
   method: {
@@ -112,19 +112,22 @@ export const SignalsPage: React.FC = () => {
           </div>
 
           <div className="border border-[#E8E6E1] bg-white p-6">
-            <h2 className="font-display text-sm font-semibold text-[#111111]">Weekly Net Revenue Monitor</h2>
-            <p className="mb-5 text-xs text-[#77746F]">Full weeks (≥30 fulfilled invoices) evaluated for statistical deviation</p>
+            <h2 className="font-display text-sm font-semibold text-[#111111]">Weekly Sales Monitor (Unusual Activity Check)</h2>
+            <p className="mb-5 text-xs text-[#77746F]">Shows weekly Amount Paid (₹) so sudden spikes or drops stand out clearly</p>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.weekly_monitor}>
                   <CartesianGrid strokeDasharray="2 2" stroke="#E8E6E1" vertical={false} />
-                  <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#77746F' }} axisLine={{ stroke: '#E8E6E1' }} tickLine={false} minTickGap={24} />
+                  <XAxis dataKey="week" tickFormatter={(v: string) => formatDateReadable(v)} tick={{ fontSize: 10, fill: '#77746F' }} axisLine={{ stroke: '#E8E6E1' }} tickLine={false} minTickGap={24} />
                   <YAxis tick={{ fontSize: 11, fill: '#77746F' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => formatCompactGBP(v)} />
-                  <Tooltip formatter={(val: unknown) => formatGBP(Number(val))} contentStyle={{ fontSize: 12, borderRadius: 0, borderColor: '#242424' }} />
-                  <Line type="monotone" dataKey="net_value_gbp" name="Weekly Net (£)" stroke="#111111" strokeWidth={1.75} dot={false} />
+                  <Tooltip labelFormatter={(l: unknown) => formatDateReadable(String(l))} formatter={(val: unknown) => formatGBP(Number(val))} contentStyle={{ fontSize: 12, borderRadius: 0, borderColor: '#242424' }} />
+                  <Line type="monotone" dataKey="net_value_gbp" name="Weekly Sales (₹)" stroke="#111111" strokeWidth={1.75} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <p className="mt-3 text-[11px] text-[#77746F]">
+              Unusual Activity means sales or order patterns that differ noticeably from normal store activity—always check the reason before acting.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -160,30 +163,32 @@ export const SignalsPage: React.FC = () => {
           {data.isolation_forest && (
             <div className="border border-[#E8E6E1] bg-white">
               <div className="border-b border-[#E8E6E1] px-6 py-4">
-                <h2 className="font-display text-sm font-semibold text-[#111111]">
-                  Locally Trained Isolation Forest — Multivariate Anomalies ({data.isolation_forest.anomaly_count} weeks)
-                </h2>
-                <p className="mt-0.5 text-xs text-[#77746F]">
-                  {data.isolation_forest.algorithm} · Features: {data.isolation_forest.features.join(', ')}
-                </p>
+                <div>
+                  <h2 className="font-display text-sm font-semibold text-[#111111]">
+                    Unusual Weeks Spotted by AI (Isolation Forest · {data.isolation_forest.anomaly_count} weeks)
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[#77746F]">
+                    Our local ML model checked weekly sales, returns, order counts, and jumps together to flag these {data.isolation_forest.anomaly_count} unusual weeks for review.
+                  </p>
+                </div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-[#E8E6E1] bg-[#F5F4F0] text-[10px] font-medium uppercase tracking-[0.12em] text-[#77746F]">
                     <tr>
-                      <th className="px-5 py-3">Week Start</th>
-                      <th className="px-5 py-3 text-right">IF Score</th>
-                      <th className="px-5 py-3 text-right">Net Value</th>
-                      <th className="px-5 py-3 text-right">Cancel Rate</th>
-                      <th className="px-5 py-3 text-right">Invoices</th>
-                      <th className="px-5 py-3 text-right">AOV</th>
-                      <th className="px-5 py-3 text-right">WoW %</th>
+                      <th className="px-5 py-3">Date / Week</th>
+                      <th className="px-5 py-3 text-right">Unusualness Score</th>
+                      <th className="px-5 py-3 text-right">Amount Paid</th>
+                      <th className="px-5 py-3 text-right">Cancelled Share</th>
+                      <th className="px-5 py-3 text-right">Orders</th>
+                      <th className="px-5 py-3 text-right">Average Order Value</th>
+                      <th className="px-5 py-3 text-right">Change / Discount</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8E6E1] font-mono tabular-nums">
                     {data.isolation_forest.anomalies.map((a) => (
                       <tr key={a.week} className="hover:bg-[#F5F4F0]/60">
-                        <td className="px-5 py-2.5 font-semibold text-[#111111]">{a.week}</td>
+                        <td className="px-5 py-2.5 font-semibold text-[#111111]">{formatDateReadable(a.week)}</td>
                         <td className="px-5 py-2.5 text-right text-[#9E3B3B]">{a.anomaly_score.toFixed(4)}</td>
                         <td className="px-5 py-2.5 text-right">{formatGBP(a.net_value_gbp)}</td>
                         <td className="px-5 py-2.5 text-right">{a.cancel_rate_pct.toFixed(2)}%</td>

@@ -5,13 +5,16 @@ import { ErrorPanel, LoadingPanel } from '../components/States';
 import { apiGet, formatCompactGBP, formatGBP, formatNum } from '../lib/api';
 import type { OverviewResponse, RootCauseResponse, TruthEngineResponse } from '../types/api';
 
+import type { DatasetMode } from '../lib/api';
+
 interface CommandCenterProps {
+  dataset: DatasetMode;
   onNavigate: (tab: NavTab) => void;
 }
 
 type QuestionId = 'yoy_growth' | 'cleaning_illusion' | 'cross_sell' | 'vip_retention' | 'forecast_trust';
 
-export const CommandCenterPage: React.FC<CommandCenterProps> = ({ onNavigate }) => {
+export const CommandCenterPage: React.FC<CommandCenterProps> = ({ dataset, onNavigate }) => {
   const [selectedQ, setSelectedQ] = useState<QuestionId>('yoy_growth');
   const [overview, setOverview] = useState<OverviewResponse | null>(null);
   const [truth, setTruth] = useState<TruthEngineResponse | null>(null);
@@ -26,6 +29,8 @@ export const CommandCenterPage: React.FC<CommandCenterProps> = ({ onNavigate }) 
     co_invoices: number;
   } | null>(null);
   const [forecastVerdict, setForecastVerdict] = useState<string>('');
+  const [forecastBest, setForecastBest] = useState<{ name: string; mae: number; wape_pct: number } | null>(null);
+  const [custSummary, setCustSummary] = useState<{ identified_customers: number; repeat_rate_pct: number; top_10_pct_revenue_share: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,18 +38,21 @@ export const CommandCenterPage: React.FC<CommandCenterProps> = ({ onNavigate }) 
     setLoading(true);
     setError(null);
     try {
-      const [ov, tr, root, bs, fc] = await Promise.all([
+      const [ov, tr, root, bs, fc, cu] = await Promise.all([
         apiGet<OverviewResponse>('/api/overview'),
         apiGet<TruthEngineResponse>('/api/truth-engine'),
         apiGet<RootCauseResponse>('/api/root-cause'),
         apiGet<{ rules: Array<NonNullable<typeof basketTop>> }>('/api/basket', { top_n: 5 }),
-        apiGet<{ verdict: string }>('/api/forecast'),
+        apiGet<{ verdict: string; models: Array<{ name: string; mae: number; wape_pct: number }> }>('/api/forecast'),
+        apiGet<{ summary: { identified_customers: number; repeat_rate_pct: number; top_10_pct_revenue_share: number } }>('/api/customers'),
       ]);
       setOverview(ov);
       setTruth(tr);
       setRc(root);
       setBasketTop(bs.rules[0] || null);
       setForecastVerdict(fc.verdict);
+      setForecastBest(fc.models.reduce((a, b) => (a.mae <= b.mae ? a : b)));
+      setCustSummary(cu.summary);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to load Decision Center');
     } finally {
@@ -76,40 +84,47 @@ export const CommandCenterPage: React.FC<CommandCenterProps> = ({ onNavigate }) 
     {
       id: 'yoy_growth',
       num: '01',
-      category: 'Root Cause',
-      label: 'Why did Sep–Nov 2011 sales change versus 2010?',
-      headline: `Net merchandise revenue ${rc.headline.direction} by ${formatGBP(rc.headline.net_delta_gbp)} (${rc.headline.net_delta_pct >= 0 ? '+' : ''}${rc.headline.net_delta_pct}%)`,
+      category: 'Why Sales Changed',
+      label: dataset === 'novamart' ? 'How did H2 2025 sales compare to H1 2025?' : 'Why did Sep–Nov 2011 sales change versus 2010?',
+      headline: `Completed Net Sales ${rc.headline.direction} by ${formatGBP(rc.headline.net_delta_gbp)} (${rc.headline.net_delta_pct >= 0 ? '+' : ''}${rc.headline.net_delta_pct}%)`,
       metrics: [
-        { label: 'Price Effect', value: `+${formatGBP(rc.decomposition.price_effect_gbp)}` },
-        { label: 'Volume Effect', value: `+${formatGBP(rc.decomposition.volume_effect_gbp)}` },
-        { label: 'Cancellation Shift', value: `+${formatGBP(rc.decomposition.cancellation_effect_gbp)}` },
+        { label: 'Price Effect', value: `${rc.decomposition.price_effect_gbp >= 0 ? '+' : ''}${formatGBP(rc.decomposition.price_effect_gbp)}` },
+        { label: 'Volume Effect', value: `${rc.decomposition.volume_effect_gbp >= 0 ? '+' : ''}${formatGBP(rc.decomposition.volume_effect_gbp)}` },
+        { label: 'Returns/Adj', value: `${rc.decomposition.cancellation_effect_gbp >= 0 ? '+' : ''}${formatGBP(rc.decomposition.cancellation_effect_gbp)}` },
       ],
       explanation:
-        'Midpoint decomposition separates gross revenue changes into realized unit price versus unit quantity sold, adjusted for cancellation reversals.',
-      implication:
-        'Approximately 90% of the year-over-year gain came from stronger realized unit pricing rather than unit volume expansion.',
-      limitation: 'Unit cost (COGS) is absent, so margin expansion cannot be inferred from realized price alone.',
+        'We split the sales change into three clear parts: did we sell at better prices, did we sell more units, or did cancellations change?',
+      implication: rc.findings[0] || 'Compare product-level winners and losers before adjusting purchasing.',
+      limitation: 'Revenue is not profit; operating expenses and taxes are not included in this file.',
       targetTab: 'investigate',
-      cta: 'Open Root Cause Investigator',
+      cta: 'See Why Sales Changed',
     },
     {
       id: 'cleaning_illusion',
       num: '02',
-      category: 'Truth Engine',
-      label: 'Which top-selling products are actually illusions?',
-      headline: 'SKU 23843 drops from £168,469.60 gross to £0.00 net after immediate cancellation',
-      metrics: [
-        { label: 'SKU 23843 Gross', value: '£168,469.60' },
-        { label: 'SKU 23843 Net', value: '£0.00' },
-        { label: 'Dec 2010 Overlap', value: '22,523 rows' },
-      ],
-      explanation:
-        'Single-invoice bulk orders (581483 and 541431) were cancelled within 12–16 minutes. Additionally, both Excel worksheets overlap on 1–9 Dec 2010.',
-      implication:
-        'Ranking products on uncleaned gross sales misallocates purchasing attention toward items with zero or minimal net demand.',
-      limitation: 'Data quality score (93.7/100) reflects structural completeness and validity, not external ledger accuracy.',
+      category: 'Data Cleaning',
+      label: dataset === 'novamart' ? 'How are cancellations and discounts handled?' : 'Which top-selling products are actually illusions?',
+      headline: dataset === 'novamart'
+        ? 'Cancelled orders are excluded (₹0 completed sales) and discounts are deducted'
+        : 'Product 23843 drops from ₹1,68,469.60 before returns to ₹0.00 paid after cancellation',
+      metrics: dataset === 'novamart'
+        ? [
+            { label: 'Completed Orders', value: formatNum(overview.kpis.invoice_count) },
+            { label: 'Cancelled Orders', value: formatNum(overview.kpis.cancellation_invoices) },
+            { label: 'Data Health', value: `${truth.data_quality.overall_score}/100` },
+          ]
+        : [
+            { label: 'Before Returns', value: '₹1,68,469.60' },
+            { label: 'Amount Paid', value: '₹0.00' },
+            { label: 'Duplicate Rows Removed', value: '34,335' },
+          ],
+      explanation: dataset === 'novamart'
+        ? 'Amount Paid = Total Before Discount − Money Saved across Completed orders only. Cancelled orders never inflate total sales.'
+        : 'Two giant bulk orders were cancelled within 15 minutes. Also, both raw Excel sheets had 22,523 overlapping rows in Dec 2010.',
+      implication: 'Clean separation of cancellations and discounts prevents overstated sales totals.',
+      limitation: dataset === 'novamart' ? 'Synthetic demo records generated for demonstration.' : 'A 93.7/100 score means the records are clean and deduplicated—not a full bank audit.',
       targetTab: 'truth',
-      cta: 'Inspect Truth Engine Audit',
+      cta: 'See Data Cleaning Proof',
     },
     {
       id: 'cross_sell',
@@ -127,61 +142,70 @@ export const CommandCenterPage: React.FC<CommandCenterProps> = ({ onNavigate }) 
           ]
         : [],
       explanation:
-        'Exact sparse co-occurrence across all 39,516 fulfilled invoices measures how frequently pairs appear together relative to independent chance.',
+        'We checked all 39,516 completed orders to see which items shoppers naturally put in the same cart.',
       implication:
-        'High-lift product pairs provide immediate candidates for curated bundles and cart cross-sell placement.',
-      limitation: 'Co-occurrence reflects historical basket composition without testing price elasticity.',
+        'Products bought together often are ready-made bundles you can promote side by side to grow order size.',
+      limitation: 'Shows past shopping habits; it does not test what happens if you change bundle prices.',
       targetTab: 'basket',
-      cta: 'Open Market Basket Analysis',
+      cta: 'See Bought Together',
     },
     {
       id: 'vip_retention',
       num: '04',
-      category: 'Customer Intel',
+      category: 'Customer Loyalty',
       label: 'Which customers drive value, and what is missing?',
-      headline: '72.35% repeat rate among identified buyers — 22.24% of lines lack CustomerID',
-      metrics: [
-        { label: 'Identified Buyers', value: '5,852' },
-        { label: 'Top 10% Share', value: '63.28%' },
-        { label: 'Unattributed Sales', value: '£2.57M' },
-      ],
-      explanation:
-        'Guest checkouts lacking CustomerID (227,167 merchandise lines) are isolated rather than merged into a synthetic customer.',
-      implication:
-        'Revenue is highly concentrated in the top decile; retaining lapsed high-value accounts should precede broad acquisition.',
-      limitation: 'Repeat-purchase and RFM metrics apply strictly to the 77.76% of lines with CustomerID.',
+      headline: custSummary
+        ? `${custSummary.repeat_rate_pct}% repeat rate among ${formatNum(custSummary.identified_customers)} known buyers`
+        : 'Repeat-buying and RFM segmentation',
+      metrics: custSummary
+        ? [
+            { label: 'Known Buyers', value: formatNum(custSummary.identified_customers) },
+            { label: 'Repeat Rate', value: `${custSummary.repeat_rate_pct}%` },
+            { label: 'Top 10% Share', value: `${custSummary.top_10_pct_revenue_share}%` },
+          ]
+        : [],
+      explanation: dataset === 'novamart'
+        ? 'All 500 synthetic NovaMart customers have valid IDs, enabling complete RFM and cohort retention tracking.'
+        : 'About 22% of orders are guest checkouts with no Customer ID. We keep them separate instead of faking one giant customer.',
+      implication: custSummary
+        ? `Your top 10% repeat buyers drive ${custSummary.top_10_pct_revenue_share}% of known sales—keeping those VIPs happy matters most.`
+        : 'Focus retention on high-value repeat accounts.',
+      limitation: dataset === 'novamart' ? 'Synthetic demo customer behavior.' : 'Repeat-buying numbers only cover the 77.8% of orders that have a Customer ID.',
       targetTab: 'customers',
-      cta: 'Open Customer Intelligence',
+      cta: 'See Customer Loyalty',
     },
     {
       id: 'forecast_trust',
       num: '05',
-      category: 'Forecast Lab',
-      label: 'Can we trust a complex ML forecast for next quarter?',
-      headline: 'Manchester United (Random Forest) achieved £45,761.44 MAE, outperforming baselines',
-      metrics: [
-        { label: 'Random Forest MAE', value: '£45,761.44' },
-        { label: '4-Week MA MAE', value: '£47,926.99' },
-        { label: 'Holdout WAPE', value: '15.96%' },
-      ],
+      category: 'Expected Sales',
+      label: 'Can we trust expected sales predictions for upcoming days or weeks?',
+      headline: forecastBest
+        ? `${forecastBest.name} had an average prediction error of ${formatGBP(forecastBest.mae)}`
+        : 'How well predictions worked on unseen future dates',
+      metrics: forecastBest
+        ? [
+            { label: 'Closest Model', value: forecastBest.name.split(' ')[0] },
+            { label: 'Average Prediction Error', value: formatGBP(forecastBest.mae) },
+            { label: 'Error Share', value: `${forecastBest.wape_pct}%` },
+          ]
+        : [],
       explanation: forecastVerdict,
-      implication:
-        'Trained strictly chronologically on 84 earlier weeks and evaluated on 12 later holdout weeks using 12 lagged, rolling, and calendar features.',
-      limitation: 'Two years of history cannot capture multi-year macro shifts, and forecasts cannot prescribe reorder quantities without stock-on-hand.',
+      implication: 'Tested on real later dates that the model never saw during training, so you can see honestly how close it gets.',
+      limitation: 'Expected sales are estimates, not guarantees—and this file has no warehouse stock counts.',
       targetTab: 'forecast',
-      cta: 'Open Forecast Lab',
+      cta: 'Open Expected Sales',
     },
   ];
 
   const activeQ = questions.find((q) => q.id === selectedQ) || questions[0];
 
   const workflowStages: Array<{ step: string; title: string; metric: string; tab: NavTab }> = [
-    { step: '01', title: 'Truth Engine', metric: `${truth.data_quality.overall_score}/100 DQ`, tab: 'truth' },
-    { step: '02', title: 'Root Cause', metric: `${rc.headline.net_delta_pct >= 0 ? '+' : ''}${rc.headline.net_delta_pct}% YoY`, tab: 'investigate' },
-    { step: '03', title: 'Silent Signals', metric: '7 IF Anomalies', tab: 'signals' },
-    { step: '04', title: 'Market Basket', metric: basketTop ? `${basketTop.lift}x Top Lift` : 'Bundles', tab: 'basket' },
-    { step: '05', title: 'What-If Sim', metric: 'Counterfactuals', tab: 'simulator' },
-    { step: '06', title: 'Board Report', metric: 'CSV & PDF', tab: 'reports' },
+    { step: '01', title: 'Data Cleaning', metric: `${truth.data_quality.overall_score}/100 Health`, tab: 'truth' },
+    { step: '02', title: 'Why Sales Changed', metric: `${rc.headline.net_delta_pct >= 0 ? '+' : ''}${rc.headline.net_delta_pct}% Change`, tab: 'investigate' },
+    { step: '03', title: 'Unusual Activity', metric: 'Flagged Days/Weeks', tab: 'signals' },
+    { step: '04', title: 'Bought Together', metric: basketTop ? `${basketTop.lift}x Stronger` : 'Bundles', tab: 'basket' },
+    { step: '05', title: 'What-If Planner', metric: 'Test Scenarios', tab: 'simulator' },
+    { step: '06', title: 'Download Reports', metric: 'CSV & PDF', tab: 'reports' },
   ];
 
   return (
@@ -197,32 +221,34 @@ export const CommandCenterPage: React.FC<CommandCenterProps> = ({ onNavigate }) 
               From Transaction Data to Better Retail Decisions.
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#77746F]">
-              Select an executive question below to inspect live, audited evidence across 1,021,332 cleaned merchandise records—or step through the six-stage intelligence workflow.
+              {dataset === 'novamart'
+                ? 'Select an owner question below to inspect live insights from the NovaMart synthetic demo store—or step through the six-stage workflow.'
+                : 'Select an executive question below to inspect live, audited evidence across 1,021,332 cleaned merchandise records—or step through the six-stage workflow.'}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-6 border-t border-[#E8E6E1] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
             <div>
               <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#77746F]">
-                Clean Net Merchandise Sales
+                Real Store Sales (After Returns)
               </div>
               <div className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#111111] tabular-nums">
                 {formatCompactGBP(overview.kpis.net_transaction_value)}
               </div>
               <div className="mt-1 text-[11px] text-[#77746F]">
-                {formatNum(overview.kpis.invoice_count)} fulfilled invoices
+                {formatNum(overview.kpis.invoice_count)} completed orders
               </div>
             </div>
             <div>
               <div className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#77746F]">
-                Data Quality Score
+                Data Health Score
               </div>
               <div className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#111111] tabular-nums">
                 {truth.data_quality.overall_score}
                 <span className="text-base font-normal text-[#77746F]"> / 100</span>
               </div>
               <div className="mt-1 text-[11px] text-[#77746F]">
-                34,335 duplicates removed
+                {dataset === 'novamart' ? 'Cancelled orders excluded' : '34,335 duplicate rows removed'}
               </div>
             </div>
           </div>

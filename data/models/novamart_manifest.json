@@ -1,0 +1,2795 @@
+{
+  "dataset": "novamart",
+  "is_synthetic_demo": true,
+  "trained_at": "2026-12-11T09:08:13.426583+00:00",
+  "external_ai_apis_used": false,
+  "forecast_horizons": {
+    "daily": {
+      "target": "novamart_daily",
+      "artifact_path": "data\\models\\novamart_forecast_daily.joblib",
+      "split": {
+        "total_feature_weeks": 351,
+        "train_weeks": 321,
+        "test_weeks": 30,
+        "train_range": "2025-01-15 -> 2025-12-01",
+        "test_range": "2025-12-02 -> 2025-12-31",
+        "leakage_guard": "Strictly chronological split on NovaMart synthetic data; all lag/rolling features use past dates only."
+      },
+      "features": [
+        "lag_1",
+        "lag_2",
+        "lag_7",
+        "lag_14",
+        "rolling_mean_7",
+        "rolling_std_7",
+        "day_of_week",
+        "is_weekend",
+        "month"
+      ],
+      "feature_importances": [
+        {
+          "feature": "month",
+          "importance": 0.3348
+        },
+        {
+          "feature": "lag_14",
+          "importance": 0.1938
+        },
+        {
+          "feature": "rolling_std_7",
+          "importance": 0.0943
+        },
+        {
+          "feature": "rolling_mean_7",
+          "importance": 0.0877
+        },
+        {
+          "feature": "lag_7",
+          "importance": 0.0806
+        },
+        {
+          "feature": "lag_2",
+          "importance": 0.0663
+        },
+        {
+          "feature": "lag_1",
+          "importance": 0.0643
+        },
+        {
+          "feature": "day_of_week",
+          "importance": 0.0417
+        },
+        {
+          "feature": "is_weekend",
+          "importance": 0.0365
+        }
+      ],
+      "models": [
+        {
+          "name": "Naive Prior-Period (Baseline)",
+          "mae": 518.38,
+          "rmse": 608.21,
+          "mape_pct": 35.14,
+          "wape_pct": 31.51
+        },
+        {
+          "name": "7-Day Moving Average (Baseline)",
+          "mae": 449.37,
+          "rmse": 540.54,
+          "mape_pct": 32.31,
+          "wape_pct": 27.31
+        },
+        {
+          "name": "Ridge Regression",
+          "mae": 418.9,
+          "rmse": 509.55,
+          "mape_pct": 29.62,
+          "wape_pct": 25.46
+        },
+        {
+          "name": "Manchester United",
+          "mae": 506.01,
+          "rmse": 632.92,
+          "mape_pct": 38.68,
+          "wape_pct": 30.76
+        },
+        {
+          "name": "HistGradientBoosting Regressor",
+          "mae": 421.15,
+          "rmse": 534.91,
+          "mape_pct": 31.94,
+          "wape_pct": 25.6
+        }
+      ],
+      "beats_baseline": true,
+      "verdict": "Ridge Regression beat 7-Day Moving Average (Baseline) on the 30-dai holdout (MAE \u00a3418.90 vs \u00a3449.37).",
+      "series": [
+        {
+          "week": "2025-01-15",
+          "split": "train",
+          "actual": 487.0
+        },
+        {
+          "week": "2025-01-16",
+          "split": "train",
+          "actual": 1335.95
+        },
+        {
+          "week": "2025-01-17",
+          "split": "train",
+          "actual": 1291.2
+        },
+        {
+          "week": "2025-01-18",
+          "split": "train",
+          "actual": 1031.35
+        },
+        {
+          "week": "2025-01-19",
+          "split": "train",
+          "actual": 1359.4
+        },
+        {
+          "week": "2025-01-20",
+          "split": "train",
+          "actual": 1160.1
+        },
+        {
+          "week": "2025-01-21",
+          "split": "train",
+          "actual": 1150.85
+        },
+        {
+          "week": "2025-01-22",
+          "split": "train",
+          "actual": 746.7
+        },
+        {
+          "week": "2025-01-23",
+          "split": "train",
+          "actual": 777.8
+        },
+        {
+          "week": "2025-01-24",
+          "split": "train",
+          "actual": 1028.75
+        },
+        {
+          "week": "2025-01-25",
+          "split": "train",
+          "actual": 1435.15
+        },
+        {
+          "week": "2025-01-26",
+          "split": "train",
+          "actual": 952.9
+        },
+        {
+          "week": "2025-01-27",
+          "split": "train",
+          "actual": 957.5
+        },
+        {
+          "week": "2025-01-28",
+          "split": "train",
+          "actual": 738.25
+        },
+        {
+          "week": "2025-01-29",
+          "split": "train",
+          "actual": 1222.1
+        },
+        {
+          "week": "2025-01-30",
+          "split": "train",
+          "actual": 366.25
+        },
+        {
+          "week": "2025-01-31",
+          "split": "train",
+          "actual": 643.7
+        },
+        {
+          "week": "2025-02-01",
+          "split": "train",
+          "actual": 1063.45
+        },
+        {
+          "week": "2025-02-02",
+          "split": "train",
+          "actual": 588.7
+        },
+        {
+          "week": "2025-02-03",
+          "split": "train",
+          "actual": 797.0
+        },
+        {
+          "week": "2025-02-04",
+          "split": "train",
+          "actual": 1459.25
+        },
+        {
+          "week": "2025-02-05",
+          "split": "train",
+          "actual": 754.35
+        },
+        {
+          "week": "2025-02-06",
+          "split": "train",
+          "actual": 507.8
+        },
+        {
+          "week": "2025-02-07",
+          "split": "train",
+          "actual": 552.8
+        },
+        {
+          "week": "2025-02-08",
+          "split": "train",
+          "actual": 669.9
+        },
+        {
+          "week": "2025-02-09",
+          "split": "train",
+          "actual": 780.6
+        },
+        {
+          "week": "2025-02-10",
+          "split": "train",
+          "actual": 641.65
+        },
+        {
+          "week": "2025-02-11",
+          "split": "train",
+          "actual": 1602.6
+        },
+        {
+          "week": "2025-02-12",
+          "split": "train",
+          "actual": 895.4
+        },
+        {
+          "week": "2025-02-13",
+          "split": "train",
+          "actual": 826.65
+        },
+        {
+          "week": "2025-02-14",
+          "split": "train",
+          "actual": 529.05
+        },
+        {
+          "week": "2025-02-15",
+          "split": "train",
+          "actual": 1677.55
+        },
+        {
+          "week": "2025-02-16",
+          "split": "train",
+          "actual": 1294.25
+        },
+        {
+          "week": "2025-02-17",
+          "split": "train",
+          "actual": 713.85
+        },
+        {
+          "week": "2025-02-18",
+          "split": "train",
+          "actual": 861.4
+        },
+        {
+          "week": "2025-02-19",
+          "split": "train",
+          "actual": 949.25
+        },
+        {
+          "week": "2025-02-20",
+          "split": "train",
+          "actual": 758.75
+        },
+        {
+          "week": "2025-02-21",
+          "split": "train",
+          "actual": 676.9
+        },
+        {
+          "week": "2025-02-22",
+          "split": "train",
+          "actual": 1166.9
+        },
+        {
+          "week": "2025-02-23",
+          "split": "train",
+          "actual": 1112.3
+        },
+        {
+          "week": "2025-02-24",
+          "split": "train",
+          "actual": 617.15
+        },
+        {
+          "week": "2025-02-25",
+          "split": "train",
+          "actual": 550.9
+        },
+        {
+          "week": "2025-02-26",
+          "split": "train",
+          "actual": 593.25
+        },
+        {
+          "week": "2025-02-27",
+          "split": "train",
+          "actual": 658.1
+        },
+        {
+          "week": "2025-02-28",
+          "split": "train",
+          "actual": 199.8
+        },
+        {
+          "week": "2025-03-01",
+          "split": "train",
+          "actual": 1186.0
+        },
+        {
+          "week": "2025-03-02",
+          "split": "train",
+          "actual": 1423.1
+        },
+        {
+          "week": "2025-03-03",
+          "split": "train",
+          "actual": 915.55
+        },
+        {
+          "week": "2025-03-04",
+          "split": "train",
+          "actual": 1001.45
+        },
+        {
+          "week": "2025-03-05",
+          "split": "train",
+          "actual": 951.7
+        },
+        {
+          "week": "2025-03-06",
+          "split": "train",
+          "actual": 733.4
+        },
+        {
+          "week": "2025-03-07",
+          "split": "train",
+          "actual": 909.7
+        },
+        {
+          "week": "2025-03-08",
+          "split": "train",
+          "actual": 998.65
+        },
+        {
+          "week": "2025-03-09",
+          "split": "train",
+          "actual": 915.8
+        },
+        {
+          "week": "2025-03-10",
+          "split": "train",
+          "actual": 1172.65
+        },
+        {
+          "week": "2025-03-11",
+          "split": "train",
+          "actual": 1233.45
+        },
+        {
+          "week": "2025-03-12",
+          "split": "train",
+          "actual": 1383.25
+        },
+        {
+          "week": "2025-03-13",
+          "split": "train",
+          "actual": 1138.85
+        },
+        {
+          "week": "2025-03-14",
+          "split": "train",
+          "actual": 2662.9
+        },
+        {
+          "week": "2025-03-15",
+          "split": "train",
+          "actual": 1689.4
+        },
+        {
+          "week": "2025-03-16",
+          "split": "train",
+          "actual": 1990.8
+        },
+        {
+          "week": "2025-03-17",
+          "split": "train",
+          "actual": 796.0
+        },
+        {
+          "week": "2025-03-18",
+          "split": "train",
+          "actual": 920.2
+        },
+        {
+          "week": "2025-03-19",
+          "split": "train",
+          "actual": 1401.4
+        },
+        {
+          "week": "2025-03-20",
+          "split": "train",
+          "actual": 544.7
+        },
+        {
+          "week": "2025-03-21",
+          "split": "train",
+          "actual": 755.0
+        },
+        {
+          "week": "2025-03-22",
+          "split": "train",
+          "actual": 1867.5
+        },
+        {
+          "week": "2025-03-23",
+          "split": "train",
+          "actual": 1294.0
+        },
+        {
+          "week": "2025-03-24",
+          "split": "train",
+          "actual": 593.3
+        },
+        {
+          "week": "2025-03-25",
+          "split": "train",
+          "actual": 854.95
+        },
+        {
+          "week": "2025-03-26",
+          "split": "train",
+          "actual": 730.7
+        },
+        {
+          "week": "2025-03-27",
+          "split": "train",
+          "actual": 1228.5
+        },
+        {
+          "week": "2025-03-28",
+          "split": "train",
+          "actual": 1691.45
+        },
+        {
+          "week": "2025-03-29",
+          "split": "train",
+          "actual": 872.65
+        },
+        {
+          "week": "2025-03-30",
+          "split": "train",
+          "actual": 1394.05
+        },
+        {
+          "week": "2025-03-31",
+          "split": "train",
+          "actual": 772.9
+        },
+        {
+          "week": "2025-04-01",
+          "split": "train",
+          "actual": 1393.7
+        },
+        {
+          "week": "2025-04-02",
+          "split": "train",
+          "actual": 1464.55
+        },
+        {
+          "week": "2025-04-03",
+          "split": "train",
+          "actual": 984.15
+        },
+        {
+          "week": "2025-04-04",
+          "split": "train",
+          "actual": 341.0
+        },
+        {
+          "week": "2025-04-05",
+          "split": "train",
+          "actual": 2040.9
+        },
+        {
+          "week": "2025-04-06",
+          "split": "train",
+          "actual": 807.35
+        },
+        {
+          "week": "2025-04-07",
+          "split": "train",
+          "actual": 719.0
+        },
+        {
+          "week": "2025-04-08",
+          "split": "train",
+          "actual": 1463.0
+        },
+        {
+          "week": "2025-04-09",
+          "split": "train",
+          "actual": 1616.65
+        },
+        {
+          "week": "2025-04-10",
+          "split": "train",
+          "actual": 1607.6
+        },
+        {
+          "week": "2025-04-11",
+          "split": "train",
+          "actual": 958.1
+        },
+        {
+          "week": "2025-04-12",
+          "split": "train",
+          "actual": 1483.45
+        },
+        {
+          "week": "2025-04-13",
+          "split": "train",
+          "actual": 908.85
+        },
+        {
+          "week": "2025-04-14",
+          "split": "train",
+          "actual": 441.05
+        },
+        {
+          "week": "2025-04-15",
+          "split": "train",
+          "actual": 652.65
+        },
+        {
+          "week": "2025-04-16",
+          "split": "train",
+          "actual": 2294.35
+        },
+        {
+          "week": "2025-04-17",
+          "split": "train",
+          "actual": 820.8
+        },
+        {
+          "week": "2025-04-18",
+          "split": "train",
+          "actual": 866.75
+        },
+        {
+          "week": "2025-04-19",
+          "split": "train",
+          "actual": 1563.6
+        },
+        {
+          "week": "2025-04-20",
+          "split": "train",
+          "actual": 2065.0
+        },
+        {
+          "week": "2025-04-21",
+          "split": "train",
+          "actual": 1190.6
+        },
+        {
+          "week": "2025-04-22",
+          "split": "train",
+          "actual": 611.0
+        },
+        {
+          "week": "2025-04-23",
+          "split": "train",
+          "actual": 755.3
+        },
+        {
+          "week": "2025-04-24",
+          "split": "train",
+          "actual": 1220.6
+        },
+        {
+          "week": "2025-04-25",
+          "split": "train",
+          "actual": 942.4
+        },
+        {
+          "week": "2025-04-26",
+          "split": "train",
+          "actual": 1292.75
+        },
+        {
+          "week": "2025-04-27",
+          "split": "train",
+          "actual": 1395.6
+        },
+        {
+          "week": "2025-04-28",
+          "split": "train",
+          "actual": 883.05
+        },
+        {
+          "week": "2025-04-29",
+          "split": "train",
+          "actual": 577.3
+        },
+        {
+          "week": "2025-04-30",
+          "split": "train",
+          "actual": 1258.95
+        },
+        {
+          "week": "2025-05-01",
+          "split": "train",
+          "actual": 1837.7
+        },
+        {
+          "week": "2025-05-02",
+          "split": "train",
+          "actual": 1323.1
+        },
+        {
+          "week": "2025-05-03",
+          "split": "train",
+          "actual": 1937.3
+        },
+        {
+          "week": "2025-05-04",
+          "split": "train",
+          "actual": 1243.3
+        },
+        {
+          "week": "2025-05-05",
+          "split": "train",
+          "actual": 961.4
+        },
+        {
+          "week": "2025-05-06",
+          "split": "train",
+          "actual": 1729.65
+        },
+        {
+          "week": "2025-05-07",
+          "split": "train",
+          "actual": 1242.85
+        },
+        {
+          "week": "2025-05-08",
+          "split": "train",
+          "actual": 1323.05
+        },
+        {
+          "week": "2025-05-09",
+          "split": "train",
+          "actual": 1051.9
+        },
+        {
+          "week": "2025-05-10",
+          "split": "train",
+          "actual": 1378.4
+        },
+        {
+          "week": "2025-05-11",
+          "split": "train",
+          "actual": 1478.95
+        },
+        {
+          "week": "2025-05-12",
+          "split": "train",
+          "actual": 1099.3
+        },
+        {
+          "week": "2025-05-13",
+          "split": "train",
+          "actual": 1030.6
+        },
+        {
+          "week": "2025-05-14",
+          "split": "train",
+          "actual": 922.6
+        },
+        {
+          "week": "2025-05-15",
+          "split": "train",
+          "actual": 1127.8
+        },
+        {
+          "week": "2025-05-16",
+          "split": "train",
+          "actual": 907.9
+        },
+        {
+          "week": "2025-05-17",
+          "split": "train",
+          "actual": 1648.0
+        },
+        {
+          "week": "2025-05-18",
+          "split": "train",
+          "actual": 1056.4
+        },
+        {
+          "week": "2025-05-19",
+          "split": "train",
+          "actual": 1218.2
+        },
+        {
+          "week": "2025-05-20",
+          "split": "train",
+          "actual": 1154.6
+        },
+        {
+          "week": "2025-05-21",
+          "split": "train",
+          "actual": 1041.6
+        },
+        {
+          "week": "2025-05-22",
+          "split": "train",
+          "actual": 1146.8
+        },
+        {
+          "week": "2025-05-23",
+          "split": "train",
+          "actual": 1479.25
+        },
+        {
+          "week": "2025-05-24",
+          "split": "train",
+          "actual": 1183.3
+        },
+        {
+          "week": "2025-05-25",
+          "split": "train",
+          "actual": 1050.6
+        },
+        {
+          "week": "2025-05-26",
+          "split": "train",
+          "actual": 1289.65
+        },
+        {
+          "week": "2025-05-27",
+          "split": "train",
+          "actual": 2196.7
+        },
+        {
+          "week": "2025-05-28",
+          "split": "train",
+          "actual": 1130.2
+        },
+        {
+          "week": "2025-05-29",
+          "split": "train",
+          "actual": 948.95
+        },
+        {
+          "week": "2025-05-30",
+          "split": "train",
+          "actual": 1277.35
+        },
+        {
+          "week": "2025-05-31",
+          "split": "train",
+          "actual": 1299.9
+        },
+        {
+          "week": "2025-06-01",
+          "split": "train",
+          "actual": 978.95
+        },
+        {
+          "week": "2025-06-02",
+          "split": "train",
+          "actual": 694.2
+        },
+        {
+          "week": "2025-06-03",
+          "split": "train",
+          "actual": 396.5
+        },
+        {
+          "week": "2025-06-04",
+          "split": "train",
+          "actual": 1214.5
+        },
+        {
+          "week": "2025-06-05",
+          "split": "train",
+          "actual": 846.65
+        },
+        {
+          "week": "2025-06-06",
+          "split": "train",
+          "actual": 948.25
+        },
+        {
+          "week": "2025-06-07",
+          "split": "train",
+          "actual": 656.35
+        },
+        {
+          "week": "2025-06-08",
+          "split": "train",
+          "actual": 783.3
+        },
+        {
+          "week": "2025-06-09",
+          "split": "train",
+          "actual": 836.15
+        },
+        {
+          "week": "2025-06-10",
+          "split": "train",
+          "actual": 1099.9
+        },
+        {
+          "week": "2025-06-11",
+          "split": "train",
+          "actual": 674.6
+        },
+        {
+          "week": "2025-06-12",
+          "split": "train",
+          "actual": 906.9
+        },
+        {
+          "week": "2025-06-13",
+          "split": "train",
+          "actual": 846.4
+        },
+        {
+          "week": "2025-06-14",
+          "split": "train",
+          "actual": 1348.1
+        },
+        {
+          "week": "2025-06-15",
+          "split": "train",
+          "actual": 1027.3
+        },
+        {
+          "week": "2025-06-16",
+          "split": "train",
+          "actual": 1174.5
+        },
+        {
+          "week": "2025-06-17",
+          "split": "train",
+          "actual": 1342.5
+        },
+        {
+          "week": "2025-06-18",
+          "split": "train",
+          "actual": 385.7
+        },
+        {
+          "week": "2025-06-19",
+          "split": "train",
+          "actual": 697.8
+        },
+        {
+          "week": "2025-06-20",
+          "split": "train",
+          "actual": 1173.1
+        },
+        {
+          "week": "2025-06-21",
+          "split": "train",
+          "actual": 643.1
+        },
+        {
+          "week": "2025-06-22",
+          "split": "train",
+          "actual": 922.1
+        },
+        {
+          "week": "2025-06-23",
+          "split": "train",
+          "actual": 1453.2
+        },
+        {
+          "week": "2025-06-24",
+          "split": "train",
+          "actual": 1488.4
+        },
+        {
+          "week": "2025-06-25",
+          "split": "train",
+          "actual": 1129.75
+        },
+        {
+          "week": "2025-06-26",
+          "split": "train",
+          "actual": 588.35
+        },
+        {
+          "week": "2025-06-27",
+          "split": "train",
+          "actual": 1515.3
+        },
+        {
+          "week": "2025-06-28",
+          "split": "train",
+          "actual": 1049.25
+        },
+        {
+          "week": "2025-06-29",
+          "split": "train",
+          "actual": 1679.45
+        },
+        {
+          "week": "2025-06-30",
+          "split": "train",
+          "actual": 1438.75
+        },
+        {
+          "week": "2025-07-01",
+          "split": "train",
+          "actual": 1129.6
+        },
+        {
+          "week": "2025-07-02",
+          "split": "train",
+          "actual": 1173.9
+        },
+        {
+          "week": "2025-07-03",
+          "split": "train",
+          "actual": 523.2
+        },
+        {
+          "week": "2025-07-04",
+          "split": "train",
+          "actual": 1219.5
+        },
+        {
+          "week": "2025-07-05",
+          "split": "train",
+          "actual": 1642.2
+        },
+        {
+          "week": "2025-07-06",
+          "split": "train",
+          "actual": 1298.6
+        },
+        {
+          "week": "2025-07-07",
+          "split": "train",
+          "actual": 1378.55
+        },
+        {
+          "week": "2025-07-08",
+          "split": "train",
+          "actual": 1605.9
+        },
+        {
+          "week": "2025-07-09",
+          "split": "train",
+          "actual": 1097.25
+        },
+        {
+          "week": "2025-07-10",
+          "split": "train",
+          "actual": 1204.75
+        },
+        {
+          "week": "2025-07-11",
+          "split": "train",
+          "actual": 797.5
+        },
+        {
+          "week": "2025-07-12",
+          "split": "train",
+          "actual": 1184.65
+        },
+        {
+          "week": "2025-07-13",
+          "split": "train",
+          "actual": 488.3
+        },
+        {
+          "week": "2025-07-14",
+          "split": "train",
+          "actual": 227.8
+        },
+        {
+          "week": "2025-07-15",
+          "split": "train",
+          "actual": 1201.7
+        },
+        {
+          "week": "2025-07-16",
+          "split": "train",
+          "actual": 679.55
+        },
+        {
+          "week": "2025-07-17",
+          "split": "train",
+          "actual": 1028.0
+        },
+        {
+          "week": "2025-07-18",
+          "split": "train",
+          "actual": 947.3
+        },
+        {
+          "week": "2025-07-19",
+          "split": "train",
+          "actual": 1229.8
+        },
+        {
+          "week": "2025-07-20",
+          "split": "train",
+          "actual": 1618.0
+        },
+        {
+          "week": "2025-07-21",
+          "split": "train",
+          "actual": 1046.2
+        },
+        {
+          "week": "2025-07-22",
+          "split": "train",
+          "actual": 688.75
+        },
+        {
+          "week": "2025-07-23",
+          "split": "train",
+          "actual": 1346.15
+        },
+        {
+          "week": "2025-07-24",
+          "split": "train",
+          "actual": 1275.5
+        },
+        {
+          "week": "2025-07-25",
+          "split": "train",
+          "actual": 492.05
+        },
+        {
+          "week": "2025-07-26",
+          "split": "train",
+          "actual": 1042.65
+        },
+        {
+          "week": "2025-07-27",
+          "split": "train",
+          "actual": 923.1
+        },
+        {
+          "week": "2025-07-28",
+          "split": "train",
+          "actual": 1078.7
+        },
+        {
+          "week": "2025-07-29",
+          "split": "train",
+          "actual": 1300.8
+        },
+        {
+          "week": "2025-07-30",
+          "split": "train",
+          "actual": 1358.7
+        },
+        {
+          "week": "2025-07-31",
+          "split": "train",
+          "actual": 918.65
+        },
+        {
+          "week": "2025-08-01",
+          "split": "train",
+          "actual": 813.05
+        },
+        {
+          "week": "2025-08-02",
+          "split": "train",
+          "actual": 1191.2
+        },
+        {
+          "week": "2025-08-03",
+          "split": "train",
+          "actual": 2135.9
+        },
+        {
+          "week": "2025-08-04",
+          "split": "train",
+          "actual": 1233.5
+        },
+        {
+          "week": "2025-08-05",
+          "split": "train",
+          "actual": 1409.0
+        },
+        {
+          "week": "2025-08-06",
+          "split": "train",
+          "actual": 699.8
+        },
+        {
+          "week": "2025-08-07",
+          "split": "train",
+          "actual": 756.8
+        },
+        {
+          "week": "2025-08-08",
+          "split": "train",
+          "actual": 270.0
+        },
+        {
+          "week": "2025-08-09",
+          "split": "train",
+          "actual": 1848.2
+        },
+        {
+          "week": "2025-08-10",
+          "split": "train",
+          "actual": 1714.8
+        },
+        {
+          "week": "2025-08-11",
+          "split": "train",
+          "actual": 660.55
+        },
+        {
+          "week": "2025-08-12",
+          "split": "train",
+          "actual": 927.1
+        },
+        {
+          "week": "2025-08-13",
+          "split": "train",
+          "actual": 910.25
+        },
+        {
+          "week": "2025-08-14",
+          "split": "train",
+          "actual": 1264.8
+        },
+        {
+          "week": "2025-08-15",
+          "split": "train",
+          "actual": 876.35
+        },
+        {
+          "week": "2025-08-16",
+          "split": "train",
+          "actual": 894.65
+        },
+        {
+          "week": "2025-08-17",
+          "split": "train",
+          "actual": 918.4
+        },
+        {
+          "week": "2025-08-18",
+          "split": "train",
+          "actual": 252.7
+        },
+        {
+          "week": "2025-08-19",
+          "split": "train",
+          "actual": 591.6
+        },
+        {
+          "week": "2025-08-20",
+          "split": "train",
+          "actual": 1209.8
+        },
+        {
+          "week": "2025-08-21",
+          "split": "train",
+          "actual": 1315.05
+        },
+        {
+          "week": "2025-08-22",
+          "split": "train",
+          "actual": 1324.0
+        },
+        {
+          "week": "2025-08-23",
+          "split": "train",
+          "actual": 853.3
+        },
+        {
+          "week": "2025-08-24",
+          "split": "train",
+          "actual": 1701.45
+        },
+        {
+          "week": "2025-08-25",
+          "split": "train",
+          "actual": 564.4
+        },
+        {
+          "week": "2025-08-26",
+          "split": "train",
+          "actual": 905.7
+        },
+        {
+          "week": "2025-08-27",
+          "split": "train",
+          "actual": 968.95
+        },
+        {
+          "week": "2025-08-28",
+          "split": "train",
+          "actual": 1058.0
+        },
+        {
+          "week": "2025-08-29",
+          "split": "train",
+          "actual": 692.7
+        },
+        {
+          "week": "2025-08-30",
+          "split": "train",
+          "actual": 972.45
+        },
+        {
+          "week": "2025-08-31",
+          "split": "train",
+          "actual": 1287.35
+        },
+        {
+          "week": "2025-09-01",
+          "split": "train",
+          "actual": 1108.5
+        },
+        {
+          "week": "2025-09-02",
+          "split": "train",
+          "actual": 356.9
+        },
+        {
+          "week": "2025-09-03",
+          "split": "train",
+          "actual": 1275.25
+        },
+        {
+          "week": "2025-09-04",
+          "split": "train",
+          "actual": 1146.8
+        },
+        {
+          "week": "2025-09-05",
+          "split": "train",
+          "actual": 929.25
+        },
+        {
+          "week": "2025-09-06",
+          "split": "train",
+          "actual": 1361.0
+        },
+        {
+          "week": "2025-09-07",
+          "split": "train",
+          "actual": 1632.55
+        },
+        {
+          "week": "2025-09-08",
+          "split": "train",
+          "actual": 987.55
+        },
+        {
+          "week": "2025-09-09",
+          "split": "train",
+          "actual": 1536.35
+        },
+        {
+          "week": "2025-09-10",
+          "split": "train",
+          "actual": 1129.05
+        },
+        {
+          "week": "2025-09-11",
+          "split": "train",
+          "actual": 1529.6
+        },
+        {
+          "week": "2025-09-12",
+          "split": "train",
+          "actual": 691.75
+        },
+        {
+          "week": "2025-09-13",
+          "split": "train",
+          "actual": 1349.6
+        },
+        {
+          "week": "2025-09-14",
+          "split": "train",
+          "actual": 977.6
+        },
+        {
+          "week": "2025-09-15",
+          "split": "train",
+          "actual": 1669.55
+        },
+        {
+          "week": "2025-09-16",
+          "split": "train",
+          "actual": 1537.65
+        },
+        {
+          "week": "2025-09-17",
+          "split": "train",
+          "actual": 699.3
+        },
+        {
+          "week": "2025-09-18",
+          "split": "train",
+          "actual": 1476.15
+        },
+        {
+          "week": "2025-09-19",
+          "split": "train",
+          "actual": 873.8
+        },
+        {
+          "week": "2025-09-20",
+          "split": "train",
+          "actual": 1475.85
+        },
+        {
+          "week": "2025-09-21",
+          "split": "train",
+          "actual": 983.0
+        },
+        {
+          "week": "2025-09-22",
+          "split": "train",
+          "actual": 900.1
+        },
+        {
+          "week": "2025-09-23",
+          "split": "train",
+          "actual": 577.9
+        },
+        {
+          "week": "2025-09-24",
+          "split": "train",
+          "actual": 751.7
+        },
+        {
+          "week": "2025-09-25",
+          "split": "train",
+          "actual": 1165.5
+        },
+        {
+          "week": "2025-09-26",
+          "split": "train",
+          "actual": 785.75
+        },
+        {
+          "week": "2025-09-27",
+          "split": "train",
+          "actual": 1148.8
+        },
+        {
+          "week": "2025-09-28",
+          "split": "train",
+          "actual": 1835.5
+        },
+        {
+          "week": "2025-09-29",
+          "split": "train",
+          "actual": 1619.95
+        },
+        {
+          "week": "2025-09-30",
+          "split": "train",
+          "actual": 724.15
+        },
+        {
+          "week": "2025-10-01",
+          "split": "train",
+          "actual": 1305.6
+        },
+        {
+          "week": "2025-10-02",
+          "split": "train",
+          "actual": 2288.55
+        },
+        {
+          "week": "2025-10-03",
+          "split": "train",
+          "actual": 931.9
+        },
+        {
+          "week": "2025-10-04",
+          "split": "train",
+          "actual": 1337.95
+        },
+        {
+          "week": "2025-10-05",
+          "split": "train",
+          "actual": 1478.55
+        },
+        {
+          "week": "2025-10-06",
+          "split": "train",
+          "actual": 510.0
+        },
+        {
+          "week": "2025-10-07",
+          "split": "train",
+          "actual": 1566.5
+        },
+        {
+          "week": "2025-10-08",
+          "split": "train",
+          "actual": 900.65
+        },
+        {
+          "week": "2025-10-09",
+          "split": "train",
+          "actual": 1435.2
+        },
+        {
+          "week": "2025-10-10",
+          "split": "train",
+          "actual": 1529.75
+        },
+        {
+          "week": "2025-10-11",
+          "split": "train",
+          "actual": 1663.9
+        },
+        {
+          "week": "2025-10-12",
+          "split": "train",
+          "actual": 1676.2
+        },
+        {
+          "week": "2025-10-13",
+          "split": "train",
+          "actual": 1328.6
+        },
+        {
+          "week": "2025-10-14",
+          "split": "train",
+          "actual": 805.0
+        },
+        {
+          "week": "2025-10-15",
+          "split": "train",
+          "actual": 772.3
+        },
+        {
+          "week": "2025-10-16",
+          "split": "train",
+          "actual": 408.55
+        },
+        {
+          "week": "2025-10-17",
+          "split": "train",
+          "actual": 1032.15
+        },
+        {
+          "week": "2025-10-18",
+          "split": "train",
+          "actual": 1158.2
+        },
+        {
+          "week": "2025-10-19",
+          "split": "train",
+          "actual": 1958.85
+        },
+        {
+          "week": "2025-10-20",
+          "split": "train",
+          "actual": 896.75
+        },
+        {
+          "week": "2025-10-21",
+          "split": "train",
+          "actual": 1415.2
+        },
+        {
+          "week": "2025-10-22",
+          "split": "train",
+          "actual": 1448.05
+        },
+        {
+          "week": "2025-10-23",
+          "split": "train",
+          "actual": 1468.5
+        },
+        {
+          "week": "2025-10-24",
+          "split": "train",
+          "actual": 1305.45
+        },
+        {
+          "week": "2025-10-25",
+          "split": "train",
+          "actual": 1914.1
+        },
+        {
+          "week": "2025-10-26",
+          "split": "train",
+          "actual": 1259.85
+        },
+        {
+          "week": "2025-10-27",
+          "split": "train",
+          "actual": 979.7
+        },
+        {
+          "week": "2025-10-28",
+          "split": "train",
+          "actual": 1028.6
+        },
+        {
+          "week": "2025-10-29",
+          "split": "train",
+          "actual": 937.1
+        },
+        {
+          "week": "2025-10-30",
+          "split": "train",
+          "actual": 944.2
+        },
+        {
+          "week": "2025-10-31",
+          "split": "train",
+          "actual": 2228.2
+        },
+        {
+          "week": "2025-11-01",
+          "split": "train",
+          "actual": 1822.95
+        },
+        {
+          "week": "2025-11-02",
+          "split": "train",
+          "actual": 2780.0
+        },
+        {
+          "week": "2025-11-03",
+          "split": "train",
+          "actual": 1940.45
+        },
+        {
+          "week": "2025-11-04",
+          "split": "train",
+          "actual": 2151.3
+        },
+        {
+          "week": "2025-11-05",
+          "split": "train",
+          "actual": 1369.2
+        },
+        {
+          "week": "2025-11-06",
+          "split": "train",
+          "actual": 1859.95
+        },
+        {
+          "week": "2025-11-07",
+          "split": "train",
+          "actual": 1169.4
+        },
+        {
+          "week": "2025-11-08",
+          "split": "train",
+          "actual": 1189.7
+        },
+        {
+          "week": "2025-11-09",
+          "split": "train",
+          "actual": 1270.15
+        },
+        {
+          "week": "2025-11-10",
+          "split": "train",
+          "actual": 1262.35
+        },
+        {
+          "week": "2025-11-11",
+          "split": "train",
+          "actual": 2024.15
+        },
+        {
+          "week": "2025-11-12",
+          "split": "train",
+          "actual": 1459.15
+        },
+        {
+          "week": "2025-11-13",
+          "split": "train",
+          "actual": 2405.0
+        },
+        {
+          "week": "2025-11-14",
+          "split": "train",
+          "actual": 2289.55
+        },
+        {
+          "week": "2025-11-15",
+          "split": "train",
+          "actual": 1414.25
+        },
+        {
+          "week": "2025-11-16",
+          "split": "train",
+          "actual": 1529.95
+        },
+        {
+          "week": "2025-11-17",
+          "split": "train",
+          "actual": 1528.85
+        },
+        {
+          "week": "2025-11-18",
+          "split": "train",
+          "actual": 1738.8
+        },
+        {
+          "week": "2025-11-19",
+          "split": "train",
+          "actual": 2161.7
+        },
+        {
+          "week": "2025-11-20",
+          "split": "train",
+          "actual": 1306.15
+        },
+        {
+          "week": "2025-11-21",
+          "split": "train",
+          "actual": 1702.65
+        },
+        {
+          "week": "2025-11-22",
+          "split": "train",
+          "actual": 1825.65
+        },
+        {
+          "week": "2025-11-23",
+          "split": "train",
+          "actual": 2122.2
+        },
+        {
+          "week": "2025-11-24",
+          "split": "train",
+          "actual": 1953.65
+        },
+        {
+          "week": "2025-11-25",
+          "split": "train",
+          "actual": 1055.85
+        },
+        {
+          "week": "2025-11-26",
+          "split": "train",
+          "actual": 2007.9
+        },
+        {
+          "week": "2025-11-27",
+          "split": "train",
+          "actual": 2148.85
+        },
+        {
+          "week": "2025-11-28",
+          "split": "train",
+          "actual": 5339.05
+        },
+        {
+          "week": "2025-11-29",
+          "split": "train",
+          "actual": 2090.5
+        },
+        {
+          "week": "2025-11-30",
+          "split": "train",
+          "actual": 1677.8
+        },
+        {
+          "week": "2025-12-01",
+          "split": "train",
+          "actual": 2141.0
+        },
+        {
+          "week": "2025-12-02",
+          "split": "test",
+          "actual": 2570.7,
+          "naive_pred": 2141.0,
+          "ma4_pred": 2351.56,
+          "ridge_pred": 1736.73,
+          "rf_pred": 1732.32,
+          "hgb_pred": 2066.45,
+          "ci_lower": 1096.19,
+          "ci_upper": 2368.45
+        },
+        {
+          "week": "2025-12-03",
+          "split": "test",
+          "actual": 1589.35,
+          "naive_pred": 2570.7,
+          "ma4_pred": 2567.97,
+          "ridge_pred": 2003.21,
+          "rf_pred": 1977.2,
+          "hgb_pred": 2634.45,
+          "ci_lower": 1341.07,
+          "ci_upper": 2613.33
+        },
+        {
+          "week": "2025-12-04",
+          "split": "test",
+          "actual": 2296.1,
+          "naive_pred": 1589.35,
+          "ma4_pred": 2508.18,
+          "ridge_pred": 1781.75,
+          "rf_pred": 1860.37,
+          "hgb_pred": 1977.57,
+          "ci_lower": 1224.24,
+          "ci_upper": 2496.5
+        },
+        {
+          "week": "2025-12-05",
+          "split": "test",
+          "actual": 1392.7,
+          "naive_pred": 2296.1,
+          "ma4_pred": 2529.21,
+          "ridge_pred": 2045.3,
+          "rf_pred": 1608.41,
+          "hgb_pred": 1646.44,
+          "ci_lower": 972.28,
+          "ci_upper": 2244.54
+        },
+        {
+          "week": "2025-12-06",
+          "split": "test",
+          "actual": 1850.65,
+          "naive_pred": 1392.7,
+          "ma4_pred": 1965.45,
+          "ridge_pred": 1861.19,
+          "rf_pred": 1568.0,
+          "hgb_pred": 1408.43,
+          "ci_lower": 931.87,
+          "ci_upper": 2204.13
+        },
+        {
+          "week": "2025-12-07",
+          "split": "test",
+          "actual": 893.95,
+          "naive_pred": 1850.65,
+          "ma4_pred": 1931.19,
+          "ridge_pred": 1927.3,
+          "rf_pred": 1660.94,
+          "hgb_pred": 1547.39,
+          "ci_lower": 1024.81,
+          "ci_upper": 2297.07
+        },
+        {
+          "week": "2025-12-08",
+          "split": "test",
+          "actual": 1064.45,
+          "naive_pred": 893.95,
+          "ma4_pred": 1819.21,
+          "ridge_pred": 1526.34,
+          "rf_pred": 1545.6,
+          "hgb_pred": 1165.55,
+          "ci_lower": 909.47,
+          "ci_upper": 2181.73
+        },
+        {
+          "week": "2025-12-09",
+          "split": "test",
+          "actual": 2070.35,
+          "naive_pred": 1064.45,
+          "ma4_pred": 1665.41,
+          "ridge_pred": 1392.96,
+          "rf_pred": 1581.87,
+          "hgb_pred": 1533.49,
+          "ci_lower": 945.74,
+          "ci_upper": 2218.0
+        },
+        {
+          "week": "2025-12-10",
+          "split": "test",
+          "actual": 1313.5,
+          "naive_pred": 2070.35,
+          "ma4_pred": 1593.94,
+          "ridge_pred": 1640.35,
+          "rf_pred": 1853.86,
+          "hgb_pred": 1558.9,
+          "ci_lower": 1217.73,
+          "ci_upper": 2489.99
+        },
+        {
+          "week": "2025-12-11",
+          "split": "test",
+          "actual": 1929.85,
+          "naive_pred": 1313.5,
+          "ma4_pred": 1554.53,
+          "ridge_pred": 1629.65,
+          "rf_pred": 1908.6,
+          "hgb_pred": 1788.94,
+          "ci_lower": 1272.47,
+          "ci_upper": 2544.73
+        },
+        {
+          "week": "2025-12-12",
+          "split": "test",
+          "actual": 1174.45,
+          "naive_pred": 1929.85,
+          "ma4_pred": 1502.21,
+          "ridge_pred": 2071.05,
+          "rf_pred": 2674.51,
+          "hgb_pred": 2064.82,
+          "ci_lower": 2038.38,
+          "ci_upper": 3310.64
+        },
+        {
+          "week": "2025-12-13",
+          "split": "test",
+          "actual": 1820.35,
+          "naive_pred": 1174.45,
+          "ma4_pred": 1471.03,
+          "ridge_pred": 1695.37,
+          "rf_pred": 2027.99,
+          "hgb_pred": 1994.11,
+          "ci_lower": 1391.86,
+          "ci_upper": 2664.12
+        },
+        {
+          "week": "2025-12-14",
+          "split": "test",
+          "actual": 2170.9,
+          "naive_pred": 1820.35,
+          "ma4_pred": 1466.7,
+          "ridge_pred": 1693.25,
+          "rf_pred": 1870.19,
+          "hgb_pred": 1809.33,
+          "ci_lower": 1234.06,
+          "ci_upper": 2506.32
+        },
+        {
+          "week": "2025-12-15",
+          "split": "test",
+          "actual": 1582.7,
+          "naive_pred": 2170.9,
+          "ma4_pred": 1649.12,
+          "ridge_pred": 1653.68,
+          "rf_pred": 2051.84,
+          "hgb_pred": 2029.89,
+          "ci_lower": 1415.71,
+          "ci_upper": 2687.97
+        },
+        {
+          "week": "2025-12-16",
+          "split": "test",
+          "actual": 897.75,
+          "naive_pred": 1582.7,
+          "ma4_pred": 1723.16,
+          "ridge_pred": 1727.8,
+          "rf_pred": 2632.0,
+          "hgb_pred": 2319.89,
+          "ci_lower": 1995.87,
+          "ci_upper": 3268.13
+        },
+        {
+          "week": "2025-12-17",
+          "split": "test",
+          "actual": 1040.6,
+          "naive_pred": 897.75,
+          "ma4_pred": 1555.64,
+          "ridge_pred": 1424.55,
+          "rf_pred": 1837.86,
+          "hgb_pred": 1575.09,
+          "ci_lower": 1201.73,
+          "ci_upper": 2473.99
+        },
+        {
+          "week": "2025-12-18",
+          "split": "test",
+          "actual": 1687.45,
+          "naive_pred": 1040.6,
+          "ma4_pred": 1516.66,
+          "ridge_pred": 1540.32,
+          "rf_pred": 2524.26,
+          "hgb_pred": 2147.11,
+          "ci_lower": 1888.13,
+          "ci_upper": 3160.39
+        },
+        {
+          "week": "2025-12-19",
+          "split": "test",
+          "actual": 1616.25,
+          "naive_pred": 1687.45,
+          "ma4_pred": 1482.03,
+          "ridge_pred": 1513.98,
+          "rf_pred": 1886.14,
+          "hgb_pred": 1729.23,
+          "ci_lower": 1250.01,
+          "ci_upper": 2522.27
+        },
+        {
+          "week": "2025-12-20",
+          "split": "test",
+          "actual": 2294.75,
+          "naive_pred": 1616.25,
+          "ma4_pred": 1545.14,
+          "ridge_pred": 1741.09,
+          "rf_pred": 1910.08,
+          "hgb_pred": 2047.46,
+          "ci_lower": 1273.95,
+          "ci_upper": 2546.21
+        },
+        {
+          "week": "2025-12-21",
+          "split": "test",
+          "actual": 1295.95,
+          "naive_pred": 2294.75,
+          "ma4_pred": 1612.91,
+          "ridge_pred": 1765.66,
+          "rf_pred": 1755.66,
+          "hgb_pred": 1641.62,
+          "ci_lower": 1119.53,
+          "ci_upper": 2391.79
+        },
+        {
+          "week": "2025-12-22",
+          "split": "test",
+          "actual": 1890.0,
+          "naive_pred": 1295.95,
+          "ma4_pred": 1487.92,
+          "ridge_pred": 1384.81,
+          "rf_pred": 2011.18,
+          "hgb_pred": 1947.07,
+          "ci_lower": 1375.05,
+          "ci_upper": 2647.31
+        },
+        {
+          "week": "2025-12-23",
+          "split": "test",
+          "actual": 1573.1,
+          "naive_pred": 1890.0,
+          "ma4_pred": 1531.82,
+          "ridge_pred": 1565.4,
+          "rf_pred": 1968.87,
+          "hgb_pred": 1608.82,
+          "ci_lower": 1332.74,
+          "ci_upper": 2605.0
+        },
+        {
+          "week": "2025-12-24",
+          "split": "test",
+          "actual": 1418.7,
+          "naive_pred": 1573.1,
+          "ma4_pred": 1628.3,
+          "ridge_pred": 1513.71,
+          "rf_pred": 1922.95,
+          "hgb_pred": 1811.53,
+          "ci_lower": 1286.82,
+          "ci_upper": 2559.08
+        },
+        {
+          "week": "2025-12-25",
+          "split": "test",
+          "actual": 1399.6,
+          "naive_pred": 1418.7,
+          "ma4_pred": 1682.31,
+          "ridge_pred": 1627.12,
+          "rf_pred": 1917.38,
+          "hgb_pred": 1916.03,
+          "ci_lower": 1281.25,
+          "ci_upper": 2553.51
+        },
+        {
+          "week": "2025-12-26",
+          "split": "test",
+          "actual": 855.1,
+          "naive_pred": 1399.6,
+          "ma4_pred": 1641.19,
+          "ridge_pred": 1532.07,
+          "rf_pred": 1882.34,
+          "hgb_pred": 2038.54,
+          "ci_lower": 1246.21,
+          "ci_upper": 2518.47
+        },
+        {
+          "week": "2025-12-27",
+          "split": "test",
+          "actual": 1717.15,
+          "naive_pred": 855.1,
+          "ma4_pred": 1532.46,
+          "ridge_pred": 1629.26,
+          "rf_pred": 1705.58,
+          "hgb_pred": 1675.52,
+          "ci_lower": 1069.45,
+          "ci_upper": 2341.71
+        },
+        {
+          "week": "2025-12-28",
+          "split": "test",
+          "actual": 1738.75,
+          "naive_pred": 1717.15,
+          "ma4_pred": 1449.94,
+          "ridge_pred": 1749.57,
+          "rf_pred": 2129.21,
+          "hgb_pred": 1921.45,
+          "ci_lower": 1493.08,
+          "ci_upper": 2765.34
+        },
+        {
+          "week": "2025-12-29",
+          "split": "test",
+          "actual": 1786.85,
+          "naive_pred": 1738.75,
+          "ma4_pred": 1513.2,
+          "ridge_pred": 1519.84,
+          "rf_pred": 2029.5,
+          "hgb_pred": 2222.72,
+          "ci_lower": 1393.37,
+          "ci_upper": 2665.63
+        },
+        {
+          "week": "2025-12-30",
+          "split": "test",
+          "actual": 2195.55,
+          "naive_pred": 1786.85,
+          "ma4_pred": 1498.46,
+          "ridge_pred": 1451.54,
+          "rf_pred": 1974.3,
+          "hgb_pred": 1927.6,
+          "ci_lower": 1338.17,
+          "ci_upper": 2610.43
+        },
+        {
+          "week": "2025-12-31",
+          "split": "test",
+          "actual": 2229.0,
+          "naive_pred": 2195.55,
+          "ma4_pred": 1587.39,
+          "ridge_pred": 1566.0,
+          "rf_pred": 1899.55,
+          "hgb_pred": 1944.67,
+          "ci_lower": 1263.42,
+          "ci_upper": 2535.68
+        }
+      ]
+    },
+    "weekly": {
+      "target": "novamart_weekly",
+      "artifact_path": "data\\models\\novamart_forecast_weekly.joblib",
+      "split": {
+        "total_feature_weeks": 49,
+        "train_weeks": 39,
+        "test_weeks": 10,
+        "train_range": "2025-01-27 -> 2025-10-20",
+        "test_range": "2025-10-27 -> 2025-12-29",
+        "leakage_guard": "Strictly chronological split on NovaMart synthetic data; all lag/rolling features use past dates only."
+      },
+      "features": [
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "rolling_mean_4",
+        "rolling_std_4",
+        "week_of_year",
+        "month",
+        "is_q4"
+      ],
+      "feature_importances": [
+        {
+          "feature": "rolling_mean_4",
+          "importance": 0.2776
+        },
+        {
+          "feature": "week_of_year",
+          "importance": 0.2075
+        },
+        {
+          "feature": "rolling_std_4",
+          "importance": 0.1425
+        },
+        {
+          "feature": "lag_4",
+          "importance": 0.1219
+        },
+        {
+          "feature": "lag_2",
+          "importance": 0.1002
+        },
+        {
+          "feature": "lag_1",
+          "importance": 0.0917
+        },
+        {
+          "feature": "month",
+          "importance": 0.0515
+        },
+        {
+          "feature": "is_q4",
+          "importance": 0.007
+        }
+      ],
+      "models": [
+        {
+          "name": "Naive Prior-Period (Baseline)",
+          "mae": 1698.18,
+          "rmse": 2295.43,
+          "mape_pct": 16.82,
+          "wape_pct": 14.87
+        },
+        {
+          "name": "4-Week Moving Average (Baseline)",
+          "mae": 2436.79,
+          "rmse": 2809.49,
+          "mape_pct": 24.09,
+          "wape_pct": 21.34
+        },
+        {
+          "name": "Ridge Regression",
+          "mae": 2444.94,
+          "rmse": 3026.83,
+          "mape_pct": 21.64,
+          "wape_pct": 21.41
+        },
+        {
+          "name": "Manchester United",
+          "mae": 3735.87,
+          "rmse": 4205.57,
+          "mape_pct": 30.74,
+          "wape_pct": 32.71
+        },
+        {
+          "name": "HistGradientBoosting Regressor",
+          "mae": 4186.99,
+          "rmse": 4680.24,
+          "mape_pct": 34.12,
+          "wape_pct": 36.66
+        }
+      ],
+      "beats_baseline": false,
+      "verdict": "Honest evaluation: Naive Prior-Period (Baseline) (MAE \u00a31,698.18) outperformed Ridge Regression (MAE \u00a32,444.94) on the holdout window.",
+      "series": [
+        {
+          "week": "2025-01-27",
+          "split": "train",
+          "actual": 5579.95
+        },
+        {
+          "week": "2025-02-03",
+          "split": "train",
+          "actual": 5521.7
+        },
+        {
+          "week": "2025-02-10",
+          "split": "train",
+          "actual": 7467.15
+        },
+        {
+          "week": "2025-02-17",
+          "split": "train",
+          "actual": 6239.35
+        },
+        {
+          "week": "2025-02-24",
+          "split": "train",
+          "actual": 5228.3
+        },
+        {
+          "week": "2025-03-03",
+          "split": "train",
+          "actual": 6426.25
+        },
+        {
+          "week": "2025-03-10",
+          "split": "train",
+          "actual": 11271.3
+        },
+        {
+          "week": "2025-03-17",
+          "split": "train",
+          "actual": 7578.8
+        },
+        {
+          "week": "2025-03-24",
+          "split": "train",
+          "actual": 7365.6
+        },
+        {
+          "week": "2025-03-31",
+          "split": "train",
+          "actual": 7804.55
+        },
+        {
+          "week": "2025-04-07",
+          "split": "train",
+          "actual": 8756.65
+        },
+        {
+          "week": "2025-04-14",
+          "split": "train",
+          "actual": 8704.2
+        },
+        {
+          "week": "2025-04-21",
+          "split": "train",
+          "actual": 7408.25
+        },
+        {
+          "week": "2025-04-28",
+          "split": "train",
+          "actual": 9060.7
+        },
+        {
+          "week": "2025-05-05",
+          "split": "train",
+          "actual": 9166.2
+        },
+        {
+          "week": "2025-05-12",
+          "split": "train",
+          "actual": 7792.6
+        },
+        {
+          "week": "2025-05-19",
+          "split": "train",
+          "actual": 8274.35
+        },
+        {
+          "week": "2025-05-26",
+          "split": "train",
+          "actual": 9121.7
+        },
+        {
+          "week": "2025-06-02",
+          "split": "train",
+          "actual": 5539.75
+        },
+        {
+          "week": "2025-06-09",
+          "split": "train",
+          "actual": 6739.35
+        },
+        {
+          "week": "2025-06-16",
+          "split": "train",
+          "actual": 6338.8
+        },
+        {
+          "week": "2025-06-23",
+          "split": "train",
+          "actual": 8903.7
+        },
+        {
+          "week": "2025-06-30",
+          "split": "train",
+          "actual": 8425.75
+        },
+        {
+          "week": "2025-07-07",
+          "split": "train",
+          "actual": 7756.9
+        },
+        {
+          "week": "2025-07-14",
+          "split": "train",
+          "actual": 6932.15
+        },
+        {
+          "week": "2025-07-21",
+          "split": "train",
+          "actual": 6814.4
+        },
+        {
+          "week": "2025-07-28",
+          "split": "train",
+          "actual": 8797.0
+        },
+        {
+          "week": "2025-08-04",
+          "split": "train",
+          "actual": 7932.1
+        },
+        {
+          "week": "2025-08-11",
+          "split": "train",
+          "actual": 6452.1
+        },
+        {
+          "week": "2025-08-18",
+          "split": "train",
+          "actual": 7247.9
+        },
+        {
+          "week": "2025-08-25",
+          "split": "train",
+          "actual": 6449.55
+        },
+        {
+          "week": "2025-09-01",
+          "split": "train",
+          "actual": 7810.25
+        },
+        {
+          "week": "2025-09-08",
+          "split": "train",
+          "actual": 8201.5
+        },
+        {
+          "week": "2025-09-15",
+          "split": "train",
+          "actual": 8715.3
+        },
+        {
+          "week": "2025-09-22",
+          "split": "train",
+          "actual": 7165.25
+        },
+        {
+          "week": "2025-09-29",
+          "split": "train",
+          "actual": 9686.65
+        },
+        {
+          "week": "2025-10-06",
+          "split": "train",
+          "actual": 9282.2
+        },
+        {
+          "week": "2025-10-13",
+          "split": "train",
+          "actual": 7463.65
+        },
+        {
+          "week": "2025-10-20",
+          "split": "train",
+          "actual": 9707.9
+        },
+        {
+          "week": "2025-10-27",
+          "split": "test",
+          "actual": 10720.75,
+          "naive_pred": 9707.9,
+          "ma4_pred": 9035.1,
+          "ridge_pred": 9311.6,
+          "rf_pred": 8153.03,
+          "hgb_pred": 7329.93,
+          "ci_lower": 6864.2,
+          "ci_upper": 9441.85
+        },
+        {
+          "week": "2025-11-03",
+          "split": "test",
+          "actual": 10950.15,
+          "naive_pred": 10720.75,
+          "ma4_pred": 9293.62,
+          "ridge_pred": 9082.03,
+          "rf_pred": 7914.13,
+          "hgb_pred": 7337.42,
+          "ci_lower": 6625.31,
+          "ci_upper": 9202.95
+        },
+        {
+          "week": "2025-11-10",
+          "split": "test",
+          "actual": 12384.4,
+          "naive_pred": 10950.15,
+          "ma4_pred": 9710.61,
+          "ridge_pred": 8755.52,
+          "rf_pred": 8229.17,
+          "hgb_pred": 7698.01,
+          "ci_lower": 6940.35,
+          "ci_upper": 9517.99
+        },
+        {
+          "week": "2025-11-17",
+          "split": "test",
+          "actual": 12386.0,
+          "naive_pred": 12384.4,
+          "ma4_pred": 10940.8,
+          "ridge_pred": 9512.97,
+          "rf_pred": 7851.5,
+          "hgb_pred": 7329.93,
+          "ci_lower": 6562.68,
+          "ci_upper": 9140.32
+        },
+        {
+          "week": "2025-11-24",
+          "split": "test",
+          "actual": 16273.6,
+          "naive_pred": 12386.0,
+          "ma4_pred": 11610.32,
+          "ridge_pred": 9677.08,
+          "rf_pred": 7769.77,
+          "hgb_pred": 7328.15,
+          "ci_lower": 6480.94,
+          "ci_upper": 9058.59
+        },
+        {
+          "week": "2025-12-01",
+          "split": "test",
+          "actual": 12734.45,
+          "naive_pred": 16273.6,
+          "ma4_pred": 12998.54,
+          "ridge_pred": 10134.46,
+          "rf_pred": 7903.82,
+          "hgb_pred": 7337.42,
+          "ci_lower": 6615.0,
+          "ci_upper": 9192.64
+        },
+        {
+          "week": "2025-12-08",
+          "split": "test",
+          "actual": 11543.85,
+          "naive_pred": 12734.45,
+          "ma4_pred": 13444.61,
+          "ridge_pred": 9804.47,
+          "rf_pred": 7903.82,
+          "hgb_pred": 7337.42,
+          "ci_lower": 6615.0,
+          "ci_upper": 9192.64
+        },
+        {
+          "week": "2025-12-15",
+          "split": "test",
+          "actual": 10415.45,
+          "naive_pred": 11543.85,
+          "ma4_pred": 13234.48,
+          "ridge_pred": 10104.42,
+          "rf_pred": 7903.82,
+          "hgb_pred": 7337.42,
+          "ci_lower": 6615.0,
+          "ci_upper": 9192.64
+        },
+        {
+          "week": "2025-12-22",
+          "split": "test",
+          "actual": 10592.4,
+          "naive_pred": 10415.45,
+          "ma4_pred": 12741.84,
+          "ridge_pred": 10651.4,
+          "rf_pred": 7903.82,
+          "hgb_pred": 7337.42,
+          "ci_lower": 6615.0,
+          "ci_upper": 9192.64
+        },
+        {
+          "week": "2025-12-29",
+          "split": "test",
+          "actual": 6211.4,
+          "naive_pred": 10592.4,
+          "ma4_pred": 11321.54,
+          "ridge_pred": 9575.71,
+          "rf_pred": 7101.94,
+          "hgb_pred": 5969.41,
+          "ci_lower": 5813.12,
+          "ci_upper": 8390.76
+        }
+      ]
+    }
+  },
+  "product_demand": {
+    "method": "Monthly unit-demand linear trend slope (months 1\u201312) + H2 vs H1 growth on completed orders",
+    "growing_products": [
+      {
+        "product_id": "NM-PROD-007",
+        "product_name": "Ceramic Matcha Bowl Set",
+        "category": "Home & Kitchen",
+        "h1_units": 158,
+        "h2_units": 315,
+        "growth_pct": 99.4,
+        "monthly_slope": 5.05,
+        "est_next_30d_units": 75,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-028",
+        "product_name": "Minimalist Home Cooking Guide",
+        "category": "Books",
+        "h1_units": 67,
+        "h2_units": 204,
+        "growth_pct": 204.5,
+        "monthly_slope": 4.28,
+        "est_next_30d_units": 52,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-014",
+        "product_name": "Relaxed Chino Trousers",
+        "category": "Apparel",
+        "h1_units": 101,
+        "h2_units": 220,
+        "growth_pct": 117.8,
+        "monthly_slope": 3.19,
+        "est_next_30d_units": 46,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-002",
+        "product_name": "USB-C Fast Charging Hub",
+        "category": "Electronics",
+        "h1_units": 207,
+        "h2_units": 318,
+        "growth_pct": 53.6,
+        "monthly_slope": 2.97,
+        "est_next_30d_units": 68,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-021",
+        "product_name": "Fabric Resistance Band Set",
+        "category": "Fitness",
+        "h1_units": 51,
+        "h2_units": 135,
+        "growth_pct": 164.7,
+        "monthly_slope": 2.63,
+        "est_next_30d_units": 35,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-049",
+        "product_name": "Waterproof Picnic Blanket",
+        "category": "Outdoor",
+        "h1_units": 93,
+        "h2_units": 150,
+        "growth_pct": 61.3,
+        "monthly_slope": 2.55,
+        "est_next_30d_units": 40,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-042",
+        "product_name": "Washable Linen Pet Bed",
+        "category": "Pet Supplies",
+        "h1_units": 54,
+        "h2_units": 125,
+        "growth_pct": 131.5,
+        "monthly_slope": 2.38,
+        "est_next_30d_units": 30,
+        "trend_label": "Increasing"
+      },
+      {
+        "product_id": "NM-PROD-005",
+        "product_name": "Ergonomic Wireless Mouse",
+        "category": "Electronics",
+        "h1_units": 161,
+        "h2_units": 243,
+        "growth_pct": 50.9,
+        "monthly_slope": 2.26,
+        "est_next_30d_units": 49,
+        "trend_label": "Increasing"
+      }
+    ],
+    "declining_products": [
+      {
+        "product_id": "NM-PROD-018",
+        "product_name": "Silk Sleep Eye Mask",
+        "category": "Beauty & Care",
+        "h1_units": 239,
+        "h2_units": 148,
+        "growth_pct": -38.1,
+        "monthly_slope": -2.05,
+        "est_next_30d_units": 23,
+        "trend_label": "Declining"
+      },
+      {
+        "product_id": "NM-PROD-045",
+        "product_name": "Wildflower Raw Honey 350g",
+        "category": "Pantry & Coffee",
+        "h1_units": 147,
+        "h2_units": 82,
+        "growth_pct": -44.2,
+        "monthly_slope": -1.84,
+        "est_next_30d_units": 10,
+        "trend_label": "Declining"
+      },
+      {
+        "product_id": "NM-PROD-036",
+        "product_name": "Canvas Weekend Tote Bag",
+        "category": "Accessories",
+        "h1_units": 135,
+        "h2_units": 82,
+        "growth_pct": -39.3,
+        "monthly_slope": -1.39,
+        "est_next_30d_units": 13,
+        "trend_label": "Declining"
+      },
+      {
+        "product_id": "NM-PROD-027",
+        "product_name": "Modern Retail Strategy Hardcover",
+        "category": "Books",
+        "h1_units": 119,
+        "h2_units": 77,
+        "growth_pct": -35.3,
+        "monthly_slope": -0.73,
+        "est_next_30d_units": 13,
+        "trend_label": "Declining"
+      },
+      {
+        "product_id": "NM-PROD-009",
+        "product_name": "Airtight Glass Storage Jars (Set of 4)",
+        "category": "Home & Kitchen",
+        "h1_units": 100,
+        "h2_units": 79,
+        "growth_pct": -21.0,
+        "monthly_slope": -0.13,
+        "est_next_30d_units": 13,
+        "trend_label": "Steady"
+      },
+      {
+        "product_id": "NM-PROD-017",
+        "product_name": "Mineral Daily Sunscreen SPF 50",
+        "category": "Beauty & Care",
+        "h1_units": 63,
+        "h2_units": 60,
+        "growth_pct": -4.8,
+        "monthly_slope": 0.11,
+        "est_next_30d_units": 13,
+        "trend_label": "Steady"
+      },
+      {
+        "product_id": "NM-PROD-041",
+        "product_name": "Reflective Walking Leash",
+        "category": "Pet Supplies",
+        "h1_units": 174,
+        "h2_units": 171,
+        "growth_pct": -1.7,
+        "monthly_slope": 0.12,
+        "est_next_30d_units": 31,
+        "trend_label": "Steady"
+      },
+      {
+        "product_id": "NM-PROD-022",
+        "product_name": "Foam Recovery Roller",
+        "category": "Fitness",
+        "h1_units": 126,
+        "h2_units": 134,
+        "growth_pct": 6.3,
+        "monthly_slope": 0.29,
+        "est_next_30d_units": 27,
+        "trend_label": "Steady"
+      }
+    ]
+  },
+  "isolation_forest": {
+    "artifact_path": "data\\models\\novamart_isolation_forest.joblib",
+    "algorithm": "IsolationForest (200 trees, contamination=0.03) on NovaMart daily records",
+    "features": [
+      "net_sales",
+      "order_count",
+      "cancel_rate_pct",
+      "avg_order_value",
+      "discount_rate_pct"
+    ],
+    "weeks_evaluated": 365,
+    "anomaly_count": 11,
+    "anomalies": [
+      {
+        "week": "2025-11-28",
+        "anomaly_score": -0.1565,
+        "net_value_gbp": 5339.05,
+        "cancel_rate_pct": 1.79,
+        "invoices": 55,
+        "aov_gbp": 97.07,
+        "wow_pct": 2.6,
+        "reason": "Sales spike (5,339 vs \u00a31,155 median)"
+      },
+      {
+        "week": "2025-01-09",
+        "anomaly_score": -0.1023,
+        "net_value_gbp": 575.6,
+        "cancel_rate_pct": 42.86,
+        "invoices": 4,
+        "aov_gbp": 143.9,
+        "wow_pct": 2.4,
+        "reason": "High cancellations (42.9% vs 6.5% median)"
+      },
+      {
+        "week": "2025-08-08",
+        "anomaly_score": -0.0881,
+        "net_value_gbp": 270.0,
+        "cancel_rate_pct": 40.0,
+        "invoices": 3,
+        "aov_gbp": 90.0,
+        "wow_pct": 0.0,
+        "reason": "Sharp sales drop (\u00a3270 vs \u00a31,155 median); High cancellations (40.0% vs 6.5% median)"
+      },
+      {
+        "week": "2025-05-19",
+        "anomaly_score": -0.0673,
+        "net_value_gbp": 1218.2,
+        "cancel_rate_pct": 47.06,
+        "invoices": 9,
+        "aov_gbp": 135.36,
+        "wow_pct": 3.9,
+        "reason": "High cancellations (47.1% vs 6.5% median)"
+      },
+      {
+        "week": "2025-02-28",
+        "anomaly_score": -0.0552,
+        "net_value_gbp": 199.8,
+        "cancel_rate_pct": 20.0,
+        "invoices": 4,
+        "aov_gbp": 49.95,
+        "wow_pct": 4.4,
+        "reason": "Sharp sales drop (\u00a3200 vs \u00a31,155 median); High cancellations (20.0% vs 6.5% median)"
+      },
+      {
+        "week": "2025-06-03",
+        "anomaly_score": -0.0542,
+        "net_value_gbp": 396.5,
+        "cancel_rate_pct": 25.0,
+        "invoices": 3,
+        "aov_gbp": 132.17,
+        "wow_pct": 5.1,
+        "reason": "Sharp sales drop (\u00a3396 vs \u00a31,155 median); High cancellations (25.0% vs 6.5% median)"
+      },
+      {
+        "week": "2025-03-14",
+        "anomaly_score": -0.0393,
+        "net_value_gbp": 2662.9,
+        "cancel_rate_pct": 0.0,
+        "invoices": 22,
+        "aov_gbp": 121.04,
+        "wow_pct": 6.2,
+        "reason": "Sales spike (2,663 vs \u00a31,155 median)"
+      },
+      {
+        "week": "2025-07-14",
+        "anomaly_score": -0.0157,
+        "net_value_gbp": 227.8,
+        "cancel_rate_pct": 0.0,
+        "invoices": 2,
+        "aov_gbp": 113.9,
+        "wow_pct": 3.1,
+        "reason": "Sharp sales drop (\u00a3228 vs \u00a31,155 median)"
+      },
+      {
+        "week": "2025-09-17",
+        "anomaly_score": -0.0097,
+        "net_value_gbp": 699.3,
+        "cancel_rate_pct": 18.18,
+        "invoices": 9,
+        "aov_gbp": 77.7,
+        "wow_pct": 8.1,
+        "reason": "High cancellations (18.2% vs 6.5% median)"
+      },
+      {
+        "week": "2025-10-28",
+        "anomaly_score": -0.0069,
+        "net_value_gbp": 1028.6,
+        "cancel_rate_pct": 22.22,
+        "invoices": 7,
+        "aov_gbp": 146.94,
+        "wow_pct": 1.2,
+        "reason": "High cancellations (22.2% vs 6.5% median)"
+      },
+      {
+        "week": "2025-04-16",
+        "anomaly_score": -0.0021,
+        "net_value_gbp": 2294.35,
+        "cancel_rate_pct": 0.0,
+        "invoices": 16,
+        "aov_gbp": 143.4,
+        "wow_pct": 1.0,
+        "reason": "Sales spike (2,294 vs \u00a31,155 median)"
+      }
+    ]
+  }
+}
