@@ -56,7 +56,7 @@ export function App() {
       {activeTab === 'signals' && <SignalsPage />}
       {activeTab === 'customers' && <CustomersPage filters={filters} />}
       {activeTab === 'forecast' && <ForecastPage />}
-      {activeTab === 'reports' && <ReportsPage />}
+      {activeTab === 'reports' && <ReportsPage filters={filters} />}
       <RetailChatbot onRedirect={handleChatRedirect} />
     </Layout>
   );

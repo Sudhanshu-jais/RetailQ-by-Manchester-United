@@ -192,6 +192,7 @@ def api_reports(
     period_b_end: str = "2011-11-30",
     country: str | None = None,
     stock_code: str | None = None,
+    forecast_target: str = Query(default="net_value_gbp", pattern="^(net_value_gbp|units_net)$"),
 ) -> dict:
     return build_executive_report(
         question=question,
@@ -201,6 +202,7 @@ def api_reports(
         period_b_end=period_b_end,
         country=country,
         stock_code=stock_code,
+        forecast_target=forecast_target,
     )
 
 
@@ -214,6 +216,7 @@ def api_reports_export(
     period_b_end: str = "2011-11-30",
     country: str | None = None,
     stock_code: str | None = None,
+    forecast_target: str = Query(default="net_value_gbp", pattern="^(net_value_gbp|units_net)$"),
 ) -> Response:
     report = build_executive_report(
         question=question,
@@ -223,6 +226,7 @@ def api_reports_export(
         period_b_end=period_b_end,
         country=country,
         stock_code=stock_code,
+        forecast_target=forecast_target,
     )
     if format == "csv":
         data = export_report_csv(report)
