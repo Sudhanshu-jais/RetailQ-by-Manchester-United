@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-12-11T04:05:13.284923+00:00",
+  "raw_meta": {
+    "archive_name": "online_retail_II.zip",
+    "archive_bytes": 45622418,
+    "sheets": [
+      {
+        "sheet": "Year 2009-2010",
+        "rows": 525461,
+        "date_min": "2009-12-01 07:45:00",
+        "date_max": "2010-12-09 20:01:00",
+        "missing_customer_id": 107927,
+        "missing_description": 2928
+      },
+      {
+        "sheet": "Year 2010-2011",
+        "rows": 541910,
+        "date_min": "2010-12-01 08:26:00",
+        "date_max": "2011-12-09 12:50:00",
+        "missing_customer_id": 135080,
+        "missing_description": 1454
+      }
+    ],
+    "raw_total_rows": 1067371,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00"
+  },
+  "raw_metrics": {
+    "row_count": 1067371,
+    "net_transaction_value": 19287250.57,
+    "gross_sales_value": 20972594.57,
+    "cancellation_value": -1526667.86,
+    "units_sold_net": 10608492,
+    "units_sold_gross": 11420305,
+    "distinct_invoices": 40077,
+    "cancellation_invoices": 8292,
+    "average_order_value": 523.31,
+    "active_products": 5304,
+    "identified_customers": 5942,
+    "missing_customer_rows": 243007,
+    "cancellation_rate_pct": 7.28
+  },
+  "clean_metrics": {
+    "row_count": 1027017,
+    "net_transaction_value": 19014209.84,
+    "gross_sales_value": 20476260.45,
+    "cancellation_value": -1462050.61,
+    "units_sold_net": 10728329,
+    "units_sold_gross": 11205148,
+    "distinct_invoices": 40077,
+    "cancellation_invoices": 8292,
+    "average_order_value": 510.92,
+    "active_products": 4931,
+    "identified_customers": 5939,
+    "missing_customer_rows": 229202,
+    "cancellation_rate_pct": 7.14
+  },
+  "merchandise_metrics": {
+    "row_count": 1021332,
+    "net_transaction_value": 18929122.26,
+    "gross_sales_value": 19645617.79,
+    "cancellation_value": -716495.53,
+    "units_sold_net": 10720384,
+    "units_sold_gross": 11188124,
+    "distinct_invoices": 39516,
+    "cancellation_invoices": 7406,
+    "average_order_value": 497.16,
+    "active_products": 4915,
+    "identified_customers": 5875,
+    "missing_customer_rows": 227167,
+    "cancellation_rate_pct": 3.65
+  },
+  "audit_steps": [
+    {
+      "rule_id": "R1_DEDUPLICATE_EXACT",
+      "title": "Deduplicate Cross-Sheet Overlap & Exact Duplicate Lines",
+      "description": "Both Excel worksheets overlap on 1\u20139 Dec 2010 (~22.5k rows), plus intra-sheet exact duplicates. Keeping the first occurrence prevents double-counting December 2010 revenue.",
+      "rows_affected": 34335,
+      "overlap_dec2010_rows": 22523,
+      "intra_sheet_other_rows": 11812,
+      "value_impact_gbp": 431716.87,
+      "action": "excluded"
+    },
+    {
+      "rule_id": "R2_EXCLUDE_NEGATIVE_PRICE",
+      "title": "Exclude Negative-Price Bad-Debt Adjustments",
+      "description": "Rows with Price < 0 (StockCode 'B', Adjust bad debt) are accounting write-offs, not product sales.",
+      "rows_affected": 5,
+      "value_impact_gbp": -158676.14,
+      "action": "excluded"
+    },
+    {
+      "rule_id": "R3_EXCLUDE_ZERO_PRICE",
+      "title": "Exclude Zero-Price & Unpriced Adjustment Lines",
+      "description": "Lines with Price == 0 carry \u00a30 transaction value (samples, damaged write-offs, unpriced entries) and distort AOV/unit-price averages.",
+      "rows_affected": 6014,
+      "value_impact_gbp": 0.0,
+      "action": "excluded"
+    },
+    {
+      "rule_id": "R4_EXCLUDE_NON_CANCEL_NEG_QTY",
+      "title": "Exclude Non-Cancellation Negative/Zero Quantities",
+      "description": "Rows with Quantity <= 0 that lack a 'C' cancellation invoice prefix represent stock/system adjustments rather than customer returns.",
+      "rows_affected": 0,
+      "value_impact_gbp": 0.0,
+      "action": "excluded"
+    },
+    {
+      "rule_id": "R5_FLAG_OPERATIONAL_CODES",
+      "title": "Flag Non-Product Operational & Fee StockCodes",
+      "description": "Codes such as POST, DOT, M (Manual), D (Discount), BANK CHARGES, AMAZONFEE, CRUK, TEST, and ADJUST are flagged as operational rather than retail merchandise.",
+      "rows_affected": 5685,
+      "value_impact_gbp": 85087.58,
+      "action": "flagged"
+    },
+    {
+      "rule_id": "R6_PRESERVE_CANCELLATIONS",
+      "title": "Preserve Cancellation Invoices ('C') for Net Revenue",
+      "description": "Cancellation lines are retained with negative quantities so Net Transaction Value reflects true net demand after returns/cancellations.",
+      "rows_affected": 19104,
+      "value_impact_gbp": -1462050.61,
+      "action": "retained_and_flagged"
+    },
+    {
+      "rule_id": "R7_PRESERVE_GUEST_ROWS",
+      "title": "Preserve Unattributed (Missing CustomerID) Transactions",
+      "description": "Rows missing CustomerID are kept for overall revenue, product, and country totals, and excluded ONLY in customer-level RFM/cohort views.",
+      "rows_affected": 229202,
+      "value_impact_gbp": 2724218.55,
+      "action": "retained_and_flagged"
+    }
+  ],
+  "data_quality": {
+    "overall_score": 93.7,
+    "formula_description": "Weighted average: 30% Completeness (CustomerID & Description non-null), 30% Uniqueness (1 - duplicate/overlap rate), 25% Validity (1 - zero/negative price rate), 15% Product Integrity (1 - non-product operational code rate).",
+    "components": [
+      {
+        "name": "Completeness",
+        "weight": 0.3,
+        "score": 82.8,
+        "detail": "22.77% missing CustomerID, 0.41% missing Description"
+      },
+      {
+        "name": "Uniqueness",
+        "weight": 0.3,
+        "score": 96.8,
+        "detail": "3.22% exact duplicate / cross-sheet overlap rows"
+      },
+      {
+        "name": "Validity",
+        "weight": 0.25,
+        "score": 99.4,
+        "detail": "0.58% zero or negative unit price rows"
+      },
+      {
+        "name": "Product Integrity",
+        "weight": 0.15,
+        "score": 99.4,
+        "detail": "0.55% non-merchandise operational StockCodes"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "severity": "high",
+      "title": "Cross-sheet Dec 1\u20139, 2010 Overlap Detected",
+      "detail": "22,523 duplicate rows in 'Year 2010-2011' overlap with 'Year 2009-2010' (1\u20139 Dec 2010). Deduplication removed \u00a3431,716.87 in double-counted transactions."
+    },
+    {
+      "severity": "high",
+      "title": "Mega-Order Immediate Cancellations Distort Gross Rankings",
+      "detail": "StockCodes 23843 (\u00a3168,469.60) and 23166 (\u00a377,183.60) had single-invoice bulk orders cancelled within 12\u201316 minutes. Counting gross sales without cancellations falsely ranks them as top performers."
+    },
+    {
+      "severity": "medium",
+      "title": "22.77% of Raw Lines Lack CustomerID",
+      "detail": "Unattributed transactions are preserved in total revenue/product metrics but excluded from customer-level RFM and cohort retention."
+    }
+  ],
+  "cleaning_impact_examples": {
+    "raw_top_gross_without_cancellations": [
+      {
+        "stock_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "value_gbp": 344563.25
+      },
+      {
+        "stock_code": "M",
+        "description": "Manual",
+        "value_gbp": 341089.85
+      },
+      {
+        "stock_code": "DOT",
+        "description": "DOTCOM POSTAGE",
+        "value_gbp": 322657.48
+      },
+      {
+        "stock_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "value_gbp": 262931.16
+      },
+      {
+        "stock_code": "23843",
+        "description": "PAPER CRAFT , LITTLE BIRDIE",
+        "value_gbp": 168469.6
+      }
+    ],
+    "clean_top_net_merchandise": [
+      {
+        "stock_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "value_gbp": 314045.02
+      },
+      {
+        "stock_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "value_gbp": 248159.1
+      },
+      {
+        "stock_code": "47566",
+        "description": "PARTY BUNTING",
+        "value_gbp": 147079.73
+      },
+      {
+        "stock_code": "85099B",
+        "description": "JUMBO BAG RED RETROSPOT",
+        "value_gbp": 143834.41
+      },
+      {
+        "stock_code": "84879",
+        "description": "ASSORTED COLOUR BIRD ORNAMENT",
+        "value_gbp": 128550.42
+      }
+    ],
+    "reversal_spotlights": [
+      {
+        "stock_code": "23843",
+        "description": "PAPER CRAFT , LITTLE BIRDIE",
+        "gross_uncleaned_gbp": 168469.6,
+        "net_after_cancellations_gbp": 0.0,
+        "difference_gbp": 168469.6
+      },
+      {
+        "stock_code": "23166",
+        "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+        "gross_uncleaned_gbp": 81700.92,
+        "net_after_cancellations_gbp": 4221.28,
+        "difference_gbp": 77479.64
+      }
+    ]
+  }
+}

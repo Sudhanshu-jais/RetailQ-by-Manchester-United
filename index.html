@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f5f1">
+  <title>Ledgerly — Retail data challenge</title>
+  <style>
+    :root{--ink:#202b28;--muted:#71807a;--line:#e5e9e3;--paper:#fff;--wash:#f4f5f1;--green:#276c53;--lime:#c7ee87;--shadow:0 8px 24px rgba(28,48,38,.045)}*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:228px 1fr}.sidebar{background:#203b32;color:#eff5ef;padding:24px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px;font-weight:750;letter-spacing:-.03em;font-size:18px}.mark{background:var(--lime);color:#224a39;width:31px;height:31px;border-radius:10px;display:grid;place-items:center}.navlabel{padding:0 10px;color:#9ab0a4;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.nav{display:grid;gap:5px}.nav a{color:#d3dfd7;text-decoration:none;padding:10px;border-radius:9px;display:flex;gap:12px}.nav a.active{background:#ffffff18;color:#fff}.nav a span{color:#a9c6b5}.local-note{margin-top:auto;color:#c1d2c7;background:#ffffff0d;padding:13px;border-radius:11px;font-size:11px}.local-note strong{display:block;color:#fff;font-size:12px;margin-bottom:4px}main{padding:32px clamp(20px,5vw,70px) 60px;max-width:1440px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}.title{font-size:30px;letter-spacing:-.045em;margin:4px 0}.pill{color:#567462;font-size:11px;padding:7px 11px;background:#e8f0e7;border-radius:20px}.hero{background:#eaf2df;border:1px solid #dce8cf;border-radius:16px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:17px}.hero h2{font-size:18px;margin:0 0 5px;letter-spacing:-.02em}.hero p{margin:0;color:#607366;font-size:12px;max-width:650px}.button{background:var(--green);color:#fff;border:0;border-radius:9px;padding:11px 15px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}.button:hover{background:#1e5d45}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}.stat span{color:var(--muted);font-size:11px}.stat b{display:block;font-size:20px;letter-spacing:-.04em;margin:7px 0 0}.stat small{color:#89958d;font-size:10px}.content{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.card h3{font-size:14px;margin:0 0 4px}.desc{font-size:11px;color:var(--muted);margin:0 0 14px}.fields{width:100%;border-collapse:collapse;font-size:11px}.fields td{padding:9px 4px;border-bottom:1px solid #edf0ed;vertical-align:top}.fields td:first-child{font-weight:650;width:32%;white-space:nowrap}.fields td:last-child{color:#738078}.issue{padding:11px 0;border-bottom:1px solid #edf0ed}.issue:last-child{border:0;padding-bottom:0}.issue b{font-size:12px}.issue p{font-size:11px;color:var(--muted);margin:3px 0 0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.step{padding:14px}.num{width:24px;height:24px;border-radius:8px;background:#eef3eb;color:#477259;font-size:11px;font-weight:700;display:grid;place-items:center;margin-bottom:10px}.step b{font-size:12px}.step p{font-size:10px;color:var(--muted);margin:4px 0 0}.note{font-size:10px;color:#79857e;margin:13px 2px 0;line-height:1.6}.foot{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#829088}.foot a{color:#456c56}.empty{padding:15px;background:#fbf7ed;border-radius:9px;color:#867856;font-size:11px;margin-top:12px}@media(max-width:950px){.layout{grid-template-columns:68px 1fr}.sidebar{padding:20px 9px;align-items:center}.brand{padding:0}.brand-name,.navlabel,.nav a i,.local-note{display:none}.nav{width:100%}.nav a{justify-content:center;padding:11px 0}.content{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.layout{display:block}.sidebar{height:56px;flex-direction:row;padding:8px 12px;justify-content:space-between}.sidebar .nav{display:flex;width:auto}.sidebar .nav a{padding:8px 10px}.sidebar .nav a:nth-child(n+3){display:none}.top{align-items:flex-start;gap:10px}.title{font-size:24px}.hero{align-items:flex-start;flex-direction:column}.row{gap:9px}.stat{padding:12px}.stat b{font-size:17px}.steps{grid-template-columns:repeat(2,1fr)}.foot{flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="mark">L</div><span class="brand-name">ledgerly</span></div>
+    <div class="navlabel">Candidate challenge</div>
+    <nav class="nav"><a class="active" href="#dataset"><span>▦</span><i>Dataset brief</i></a><a href="#problems"><span>⌕</span><i>Owner problems</i></a><a href="#approach"><span>↗</span><i>Candidate tasks</i></a></nav>
+    <div class="local-note"><strong>Raw dataset only</strong>No cleaning, preprocessing, model, or answer key is included. The candidate owns the analysis.</div>
+  </aside>
+  <main>
+    <header class="top"><div><div class="eyebrow">Small-business operations</div><h1 class="title">Retail data challenge</h1></div><span class="pill">Raw source · 1.07M transactions</span></header>
+    <section class="hero" id="dataset"><div><h2>Start with the source data</h2><p>Two years of transaction records from a UK online retailer. The workbook is kept in its original form so candidates can inspect quality issues, document decisions, and build their own pipeline.</p></div><a class="button" href="data/raw/online_retail_II.zip" download>Download bundled raw archive</a></section>
+    <section class="row" aria-label="Dataset facts">
+      <article class="card stat"><span>Transaction lines</span><b>1,067,371</b><small>As listed by UCI</small></article>
+      <article class="card stat"><span>Coverage</span><b>2009–2011</b><small>Two years of sales</small></article>
+      <article class="card stat"><span>Source format</span><b>XLSX · 43.5 MB</b><small>Two sheets in the workbook</small></article>
+      <article class="card stat"><span>Missing values</span><b>Present</b><small>UCI flags missing values</small></article>
+    </section>
+    <section class="content">
+      <article class="card"><h3>Raw columns</h3><p class="desc">Source fields as described by UCI. Preserve the original workbook before making a cleaned copy.</p><table class="fields"><tbody>
+        <tr><td>InvoiceNo</td><td>Invoice identifier. Values beginning with “C” indicate cancellations.</td></tr>
+        <tr><td>StockCode</td><td>Product identifier.</td></tr>
+        <tr><td>Description</td><td>Product description; some records are missing text fields.</td></tr>
+        <tr><td>Quantity</td><td>Units per transaction line. Returns can appear as negative quantities.</td></tr>
+        <tr><td>InvoiceDate</td><td>Date and time when a transaction was generated.</td></tr>
+        <tr><td>UnitPrice</td><td>Unit price in pounds sterling.</td></tr>
+        <tr><td>CustomerID</td><td>Customer identifier; some rows lack customer attribution.</td></tr>
+        <tr><td>Country</td><td>Customer country.</td></tr>
+      </tbody></table></article>
+      <article class="card" id="problems"><h3>Owner problems to investigate</h3><p class="desc">Use the records to find what an operator would want to know.</p>
+        <div class="issue"><b>What is selling, and when?</b><p>Summarize sales by time, product, and country. Explain how cancellations and returns affect totals.</p></div>
+        <div class="issue"><b>Which customers are valuable or slipping away?</b><p>Explore repeat purchase behavior while accounting for missing customer IDs.</p></div>
+        <div class="issue"><b>How reliable are the numbers?</b><p>Profile missing, duplicated, malformed, and unusual records before reporting results.</p></div>
+        <div class="issue"><b>Can sales predict stock needs or cash?</b><p>State the limits: the file has no stock-on-hand, costs, expenses, payroll, tax, or supplier lead times.</p></div>
+      </article>
+    </section>
+    <section id="approach"><div class="eyebrow" style="margin:20px 2px 10px">Candidate deliverables</div><div class="steps">
+      <article class="card step"><div class="num">01</div><b>Audit &amp; EDA</b><p>Check the data issues that could change your answer.</p></article>
+      <article class="card step"><div class="num">02</div><b>Define cleaning rules</b><p>Separate cancellations and returns; justify treatment of missing values and unusual prices or quantities.</p></article>
+      <article class="card step"><div class="num">03</div><b>Build the analysis</b><p>Choose one decision. If you build a forecast, test on later dates and compare with a simple baseline.</p></article>
+      <article class="card step"><div class="num">04</div><b>Report useful results</b><p>Show the finding, how you measured it, and what the owner can do next.</p></article>
+    </div></section>
+    <p class="note">This public benchmark is historical, from one non-store UK giftware retailer. It is not representative of every small business. Forecasts and recommendations should not be presented as inventory or financial advice without the missing operational data.</p>
+    <footer class="foot"><span>Dataset: UCI Online Retail II · CC BY 4.0 · Daqing Chen (2012)</span><a href="https://archive.ics.uci.edu/dataset/502/online%2Bretail%2Bii">Source, citation &amp; license ↗</a></footer>
+  </main>
+</div>
+</body>
+</html>

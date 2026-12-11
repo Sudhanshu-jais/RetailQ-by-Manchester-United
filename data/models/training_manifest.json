@@ -1,0 +1,1447 @@
+{
+  "trained_at": "2026-12-11T04:55:46.665324+00:00",
+  "dataset": "data/processed/transactions_clean.parquet",
+  "external_ai_apis_used": false,
+  "forecast_targets": {
+    "net_value_gbp": {
+      "target": "net_value_gbp",
+      "artifact_path": "data\\models\\forecast_net_value_gbp.joblib",
+      "split": {
+        "total_feature_weeks": 96,
+        "train_weeks": 84,
+        "test_weeks": 12,
+        "train_range": "2010-02-01 -> 2011-09-12",
+        "test_range": "2011-09-19 -> 2011-12-05",
+        "leakage_guard": "Strictly chronological split; all lag/rolling features shifted by >=1 week; zero random shuffling."
+      },
+      "features": [
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "lag_8",
+        "rolling_mean_4",
+        "rolling_std_4",
+        "rolling_mean_8",
+        "week_of_year",
+        "month",
+        "sin_woy",
+        "cos_woy",
+        "is_q4"
+      ],
+      "feature_importances": [
+        {
+          "feature": "lag_1",
+          "importance": 0.4743
+        },
+        {
+          "feature": "week_of_year",
+          "importance": 0.2516
+        },
+        {
+          "feature": "rolling_std_4",
+          "importance": 0.0626
+        },
+        {
+          "feature": "lag_2",
+          "importance": 0.0385
+        },
+        {
+          "feature": "cos_woy",
+          "importance": 0.033
+        },
+        {
+          "feature": "sin_woy",
+          "importance": 0.0306
+        },
+        {
+          "feature": "lag_8",
+          "importance": 0.0276
+        },
+        {
+          "feature": "month",
+          "importance": 0.0227
+        },
+        {
+          "feature": "rolling_mean_4",
+          "importance": 0.0221
+        },
+        {
+          "feature": "lag_4",
+          "importance": 0.0187
+        },
+        {
+          "feature": "rolling_mean_8",
+          "importance": 0.0156
+        },
+        {
+          "feature": "is_q4",
+          "importance": 0.0027
+        }
+      ],
+      "models": [
+        {
+          "name": "Naive Last-Week (Baseline)",
+          "mae": 59421.87,
+          "rmse": 69781.97,
+          "mape_pct": 22.63,
+          "wape_pct": 20.73
+        },
+        {
+          "name": "4-Week Moving Average (Baseline)",
+          "mae": 47926.99,
+          "rmse": 64243.19,
+          "mape_pct": 15.88,
+          "wape_pct": 16.72
+        },
+        {
+          "name": "Ridge Regression (Lags + Calendar)",
+          "mae": 59985.64,
+          "rmse": 66883.03,
+          "mape_pct": 21.03,
+          "wape_pct": 20.93
+        },
+        {
+          "name": "Manchester United",
+          "mae": 45761.44,
+          "rmse": 55923.65,
+          "mape_pct": 17.23,
+          "wape_pct": 15.96
+        },
+        {
+          "name": "HistGradientBoosting Regressor",
+          "mae": 57272.16,
+          "rmse": 64070.2,
+          "mape_pct": 21.21,
+          "wape_pct": 19.98
+        }
+      ],
+      "beats_baseline": true,
+      "verdict": "Manchester United outperformed the 4-Week Moving Average (Baseline) on the held-out 12-week test window (MAE 45,761.44 vs 47,926.99).",
+      "series": [
+        {
+          "week": "2010-02-01",
+          "split": "train",
+          "actual": 118850.04
+        },
+        {
+          "week": "2010-02-08",
+          "split": "train",
+          "actual": 85458.28
+        },
+        {
+          "week": "2010-02-15",
+          "split": "train",
+          "actual": 163415.28
+        },
+        {
+          "week": "2010-02-22",
+          "split": "train",
+          "actual": 157627.65
+        },
+        {
+          "week": "2010-03-01",
+          "split": "train",
+          "actual": 159999.51
+        },
+        {
+          "week": "2010-03-08",
+          "split": "train",
+          "actual": 136209.68
+        },
+        {
+          "week": "2010-03-15",
+          "split": "train",
+          "actual": 162282.81
+        },
+        {
+          "week": "2010-03-22",
+          "split": "train",
+          "actual": 169308.66
+        },
+        {
+          "week": "2010-03-29",
+          "split": "train",
+          "actual": 154243.88
+        },
+        {
+          "week": "2010-04-05",
+          "split": "train",
+          "actual": 135980.53
+        },
+        {
+          "week": "2010-04-12",
+          "split": "train",
+          "actual": 137348.3
+        },
+        {
+          "week": "2010-04-19",
+          "split": "train",
+          "actual": 162075.06
+        },
+        {
+          "week": "2010-04-26",
+          "split": "train",
+          "actual": 183359.72
+        },
+        {
+          "week": "2010-05-03",
+          "split": "train",
+          "actual": 156215.02
+        },
+        {
+          "week": "2010-05-10",
+          "split": "train",
+          "actual": 145632.06
+        },
+        {
+          "week": "2010-05-17",
+          "split": "train",
+          "actual": 143445.1
+        },
+        {
+          "week": "2010-05-24",
+          "split": "train",
+          "actual": 148863.4
+        },
+        {
+          "week": "2010-05-31",
+          "split": "train",
+          "actual": 105438.92
+        },
+        {
+          "week": "2010-06-07",
+          "split": "train",
+          "actual": 201656.92
+        },
+        {
+          "week": "2010-06-14",
+          "split": "train",
+          "actual": 134150.5
+        },
+        {
+          "week": "2010-06-21",
+          "split": "train",
+          "actual": 119497.3
+        },
+        {
+          "week": "2010-06-28",
+          "split": "train",
+          "actual": 165803.16
+        },
+        {
+          "week": "2010-07-05",
+          "split": "train",
+          "actual": 145580.31
+        },
+        {
+          "week": "2010-07-12",
+          "split": "train",
+          "actual": 152319.41
+        },
+        {
+          "week": "2010-07-19",
+          "split": "train",
+          "actual": 141832.78
+        },
+        {
+          "week": "2010-07-26",
+          "split": "train",
+          "actual": 150209.71
+        },
+        {
+          "week": "2010-08-02",
+          "split": "train",
+          "actual": 121754.94
+        },
+        {
+          "week": "2010-08-09",
+          "split": "train",
+          "actual": 170242.3
+        },
+        {
+          "week": "2010-08-16",
+          "split": "train",
+          "actual": 165619.08
+        },
+        {
+          "week": "2010-08-23",
+          "split": "train",
+          "actual": 141085.35
+        },
+        {
+          "week": "2010-08-30",
+          "split": "train",
+          "actual": 137507.64
+        },
+        {
+          "week": "2010-09-06",
+          "split": "train",
+          "actual": 127828.04
+        },
+        {
+          "week": "2010-09-13",
+          "split": "train",
+          "actual": 160890.59
+        },
+        {
+          "week": "2010-09-20",
+          "split": "train",
+          "actual": 235895.62
+        },
+        {
+          "week": "2010-09-27",
+          "split": "train",
+          "actual": 287114.44
+        },
+        {
+          "week": "2010-10-04",
+          "split": "train",
+          "actual": 254429.39
+        },
+        {
+          "week": "2010-10-11",
+          "split": "train",
+          "actual": 305222.49
+        },
+        {
+          "week": "2010-10-18",
+          "split": "train",
+          "actual": 232463.68
+        },
+        {
+          "week": "2010-10-25",
+          "split": "train",
+          "actual": 202217.12
+        },
+        {
+          "week": "2010-11-01",
+          "split": "train",
+          "actual": 274407.35
+        },
+        {
+          "week": "2010-11-08",
+          "split": "train",
+          "actual": 359406.02
+        },
+        {
+          "week": "2010-11-15",
+          "split": "train",
+          "actual": 342743.77
+        },
+        {
+          "week": "2010-11-22",
+          "split": "train",
+          "actual": 286279.2
+        },
+        {
+          "week": "2010-11-29",
+          "split": "train",
+          "actual": 309029.05
+        },
+        {
+          "week": "2010-12-06",
+          "split": "train",
+          "actual": 296070.05
+        },
+        {
+          "week": "2010-12-13",
+          "split": "train",
+          "actual": 202183.98
+        },
+        {
+          "week": "2010-12-20",
+          "split": "train",
+          "actual": 82700.53
+        },
+        {
+          "week": "2011-01-03",
+          "split": "train",
+          "actual": 125553.17
+        },
+        {
+          "week": "2011-01-10",
+          "split": "train",
+          "actual": 184963.94
+        },
+        {
+          "week": "2011-01-17",
+          "split": "train",
+          "actual": 130490.66
+        },
+        {
+          "week": "2011-01-24",
+          "split": "train",
+          "actual": 116701.05
+        },
+        {
+          "week": "2011-01-31",
+          "split": "train",
+          "actual": 119042.61
+        },
+        {
+          "week": "2011-02-07",
+          "split": "train",
+          "actual": 100266.79
+        },
+        {
+          "week": "2011-02-14",
+          "split": "train",
+          "actual": 139618.44
+        },
+        {
+          "week": "2011-02-21",
+          "split": "train",
+          "actual": 141993.33
+        },
+        {
+          "week": "2011-02-28",
+          "split": "train",
+          "actual": 126218.29
+        },
+        {
+          "week": "2011-03-07",
+          "split": "train",
+          "actual": 127578.75
+        },
+        {
+          "week": "2011-03-14",
+          "split": "train",
+          "actual": 151299.57
+        },
+        {
+          "week": "2011-03-21",
+          "split": "train",
+          "actual": 143236.19
+        },
+        {
+          "week": "2011-03-28",
+          "split": "train",
+          "actual": 181184.16
+        },
+        {
+          "week": "2011-04-04",
+          "split": "train",
+          "actual": 119073.78
+        },
+        {
+          "week": "2011-04-11",
+          "split": "train",
+          "actual": 144138.0
+        },
+        {
+          "week": "2011-04-18",
+          "split": "train",
+          "actual": 113936.96
+        },
+        {
+          "week": "2011-04-25",
+          "split": "train",
+          "actual": 81447.94
+        },
+        {
+          "week": "2011-05-02",
+          "split": "train",
+          "actual": 135543.72
+        },
+        {
+          "week": "2011-05-09",
+          "split": "train",
+          "actual": 202024.22
+        },
+        {
+          "week": "2011-05-16",
+          "split": "train",
+          "actual": 207942.73
+        },
+        {
+          "week": "2011-05-23",
+          "split": "train",
+          "actual": 157659.72
+        },
+        {
+          "week": "2011-05-30",
+          "split": "train",
+          "actual": 113381.54
+        },
+        {
+          "week": "2011-06-06",
+          "split": "train",
+          "actual": 211930.47
+        },
+        {
+          "week": "2011-06-13",
+          "split": "train",
+          "actual": 182270.95
+        },
+        {
+          "week": "2011-06-20",
+          "split": "train",
+          "actual": 123178.45
+        },
+        {
+          "week": "2011-06-27",
+          "split": "train",
+          "actual": 132727.51
+        },
+        {
+          "week": "2011-07-04",
+          "split": "train",
+          "actual": 167877.09
+        },
+        {
+          "week": "2011-07-11",
+          "split": "train",
+          "actual": 130616.62
+        },
+        {
+          "week": "2011-07-18",
+          "split": "train",
+          "actual": 182809.33
+        },
+        {
+          "week": "2011-07-25",
+          "split": "train",
+          "actual": 177134.25
+        },
+        {
+          "week": "2011-08-01",
+          "split": "train",
+          "actual": 161757.79
+        },
+        {
+          "week": "2011-08-08",
+          "split": "train",
+          "actual": 167807.54
+        },
+        {
+          "week": "2011-08-15",
+          "split": "train",
+          "actual": 169893.42
+        },
+        {
+          "week": "2011-08-22",
+          "split": "train",
+          "actual": 157843.74
+        },
+        {
+          "week": "2011-08-29",
+          "split": "train",
+          "actual": 137296.34
+        },
+        {
+          "week": "2011-09-05",
+          "split": "train",
+          "actual": 185293.56
+        },
+        {
+          "week": "2011-09-12",
+          "split": "train",
+          "actual": 222269.79
+        },
+        {
+          "week": "2011-09-19",
+          "split": "test",
+          "actual": 319745.94,
+          "naive_pred": 222269.79,
+          "ma4_pred": 175675.86,
+          "ridge_pred": 204643.79,
+          "rf_pred": 232547.54,
+          "hgb_pred": 211718.71,
+          "ci_lower": 205567.51,
+          "ci_upper": 217869.92
+        },
+        {
+          "week": "2011-09-26",
+          "split": "test",
+          "actual": 202358.82,
+          "naive_pred": 319745.94,
+          "ma4_pred": 216151.41,
+          "ridge_pred": 254500.17,
+          "rf_pred": 282642.08,
+          "hgb_pred": 269514.66,
+          "ci_lower": 263363.45,
+          "ci_upper": 275665.86
+        },
+        {
+          "week": "2011-10-03",
+          "split": "test",
+          "actual": 300307.48,
+          "naive_pred": 202358.82,
+          "ma4_pred": 232417.03,
+          "ridge_pred": 227960.45,
+          "rf_pred": 248892.86,
+          "hgb_pred": 215787.68,
+          "ci_lower": 209636.47,
+          "ci_upper": 221938.88
+        },
+        {
+          "week": "2011-10-10",
+          "split": "test",
+          "actual": 204251.49,
+          "naive_pred": 300307.48,
+          "ma4_pred": 261170.51,
+          "ridge_pred": 284460.6,
+          "rf_pred": 294556.96,
+          "hgb_pred": 282735.38,
+          "ci_lower": 276584.18,
+          "ci_upper": 288886.59
+        },
+        {
+          "week": "2011-10-17",
+          "split": "test",
+          "actual": 259053.85,
+          "naive_pred": 204251.49,
+          "ma4_pred": 256665.93,
+          "ridge_pred": 235751.79,
+          "rf_pred": 253156.17,
+          "hgb_pred": 233750.89,
+          "ci_lower": 227599.69,
+          "ci_upper": 239902.1
+        },
+        {
+          "week": "2011-10-24",
+          "split": "test",
+          "actual": 234202.83,
+          "naive_pred": 259053.85,
+          "ma4_pred": 241492.91,
+          "ridge_pred": 263839.02,
+          "rf_pred": 292670.86,
+          "hgb_pred": 331226.52,
+          "ci_lower": 325075.31,
+          "ci_upper": 337377.72
+        },
+        {
+          "week": "2011-10-31",
+          "split": "test",
+          "actual": 288361.13,
+          "naive_pred": 234202.83,
+          "ma4_pred": 249453.91,
+          "ridge_pred": 240462.3,
+          "rf_pred": 288790.33,
+          "hgb_pred": 314814.2,
+          "ci_lower": 308663.0,
+          "ci_upper": 320965.41
+        },
+        {
+          "week": "2011-11-07",
+          "split": "test",
+          "actual": 350123.4,
+          "naive_pred": 288361.13,
+          "ma4_pred": 246467.32,
+          "ridge_pred": 261716.56,
+          "rf_pred": 283453.18,
+          "hgb_pred": 291706.47,
+          "ci_lower": 285555.27,
+          "ci_upper": 297857.68
+        },
+        {
+          "week": "2011-11-14",
+          "split": "test",
+          "actual": 369129.47,
+          "naive_pred": 350123.4,
+          "ma4_pred": 282935.3,
+          "ridge_pred": 278710.88,
+          "rf_pred": 309255.59,
+          "hgb_pred": 325743.91,
+          "ci_lower": 319592.71,
+          "ci_upper": 331895.12
+        },
+        {
+          "week": "2011-11-21",
+          "split": "test",
+          "actual": 295233.31,
+          "naive_pred": 369129.47,
+          "ma4_pred": 310454.21,
+          "ridge_pred": 285261.44,
+          "rf_pred": 303377.05,
+          "hgb_pred": 274929.55,
+          "ci_lower": 268778.35,
+          "ci_upper": 281080.76
+        },
+        {
+          "week": "2011-11-28",
+          "split": "test",
+          "actual": 306115.06,
+          "naive_pred": 295233.31,
+          "ma4_pred": 325711.83,
+          "ridge_pred": 242386.99,
+          "rf_pred": 298421.56,
+          "hgb_pred": 278398.19,
+          "ci_lower": 272246.98,
+          "ci_upper": 284549.39
+        },
+        {
+          "week": "2011-12-05",
+          "split": "test",
+          "actual": 310951.69,
+          "naive_pred": 306115.06,
+          "ma4_pred": 330150.31,
+          "ridge_pred": 264286.15,
+          "rf_pred": 278192.43,
+          "hgb_pred": 260475.3,
+          "ci_lower": 254324.09,
+          "ci_upper": 266626.5
+        }
+      ]
+    },
+    "units_net": {
+      "target": "units_net",
+      "artifact_path": "data\\models\\forecast_units_net.joblib",
+      "split": {
+        "total_feature_weeks": 96,
+        "train_weeks": 84,
+        "test_weeks": 12,
+        "train_range": "2010-02-01 -> 2011-09-12",
+        "test_range": "2011-09-19 -> 2011-12-05",
+        "leakage_guard": "Strictly chronological split; all lag/rolling features shifted by >=1 week; zero random shuffling."
+      },
+      "features": [
+        "lag_1",
+        "lag_2",
+        "lag_4",
+        "lag_8",
+        "rolling_mean_4",
+        "rolling_std_4",
+        "rolling_mean_8",
+        "week_of_year",
+        "month",
+        "sin_woy",
+        "cos_woy",
+        "is_q4"
+      ],
+      "feature_importances": [
+        {
+          "feature": "lag_1",
+          "importance": 0.2563
+        },
+        {
+          "feature": "week_of_year",
+          "importance": 0.2013
+        },
+        {
+          "feature": "sin_woy",
+          "importance": 0.0958
+        },
+        {
+          "feature": "rolling_mean_4",
+          "importance": 0.082
+        },
+        {
+          "feature": "rolling_std_4",
+          "importance": 0.0811
+        },
+        {
+          "feature": "lag_4",
+          "importance": 0.0658
+        },
+        {
+          "feature": "cos_woy",
+          "importance": 0.0638
+        },
+        {
+          "feature": "lag_8",
+          "importance": 0.0574
+        },
+        {
+          "feature": "lag_2",
+          "importance": 0.0475
+        },
+        {
+          "feature": "rolling_mean_8",
+          "importance": 0.0316
+        },
+        {
+          "feature": "month",
+          "importance": 0.0168
+        },
+        {
+          "feature": "is_q4",
+          "importance": 0.0005
+        }
+      ],
+      "models": [
+        {
+          "name": "Naive Last-Week (Baseline)",
+          "mae": 27279.83,
+          "rmse": 33429.51,
+          "mape_pct": 19.33,
+          "wape_pct": 17.82
+        },
+        {
+          "name": "4-Week Moving Average (Baseline)",
+          "mae": 22249.6,
+          "rmse": 28598.89,
+          "mape_pct": 14.36,
+          "wape_pct": 14.53
+        },
+        {
+          "name": "Ridge Regression (Lags + Calendar)",
+          "mae": 28615.45,
+          "rmse": 32458.77,
+          "mape_pct": 18.18,
+          "wape_pct": 18.69
+        },
+        {
+          "name": "Manchester United",
+          "mae": 29590.57,
+          "rmse": 33479.67,
+          "mape_pct": 19.89,
+          "wape_pct": 19.33
+        },
+        {
+          "name": "HistGradientBoosting Regressor",
+          "mae": 29777.69,
+          "rmse": 33976.03,
+          "mape_pct": 20.24,
+          "wape_pct": 19.45
+        }
+      ],
+      "beats_baseline": false,
+      "verdict": "Honest evaluation: 4-Week Moving Average (Baseline) achieved lower MAE (22,249.60) than the best trained ML model (Ridge Regression (Lags + Calendar), MAE 28,615.45) on the held-out 12-week Q4 test window, reflecting high wholesale order volatility.",
+      "series": [
+        {
+          "week": "2010-02-01",
+          "split": "train",
+          "actual": 64215.0
+        },
+        {
+          "week": "2010-02-08",
+          "split": "train",
+          "actual": 49943.0
+        },
+        {
+          "week": "2010-02-15",
+          "split": "train",
+          "actual": 172101.0
+        },
+        {
+          "week": "2010-02-22",
+          "split": "train",
+          "actual": 88623.0
+        },
+        {
+          "week": "2010-03-01",
+          "split": "train",
+          "actual": 100459.0
+        },
+        {
+          "week": "2010-03-08",
+          "split": "train",
+          "actual": 74743.0
+        },
+        {
+          "week": "2010-03-15",
+          "split": "train",
+          "actual": 155152.0
+        },
+        {
+          "week": "2010-03-22",
+          "split": "train",
+          "actual": 132899.0
+        },
+        {
+          "week": "2010-03-29",
+          "split": "train",
+          "actual": 74502.0
+        },
+        {
+          "week": "2010-04-05",
+          "split": "train",
+          "actual": 83434.0
+        },
+        {
+          "week": "2010-04-12",
+          "split": "train",
+          "actual": 78573.0
+        },
+        {
+          "week": "2010-04-19",
+          "split": "train",
+          "actual": 84882.0
+        },
+        {
+          "week": "2010-04-26",
+          "split": "train",
+          "actual": 102501.0
+        },
+        {
+          "week": "2010-05-03",
+          "split": "train",
+          "actual": 91343.0
+        },
+        {
+          "week": "2010-05-10",
+          "split": "train",
+          "actual": 95217.0
+        },
+        {
+          "week": "2010-05-17",
+          "split": "train",
+          "actual": 84184.0
+        },
+        {
+          "week": "2010-05-24",
+          "split": "train",
+          "actual": 101860.0
+        },
+        {
+          "week": "2010-05-31",
+          "split": "train",
+          "actual": 59483.0
+        },
+        {
+          "week": "2010-06-07",
+          "split": "train",
+          "actual": 118559.0
+        },
+        {
+          "week": "2010-06-14",
+          "split": "train",
+          "actual": 80834.0
+        },
+        {
+          "week": "2010-06-21",
+          "split": "train",
+          "actual": 64584.0
+        },
+        {
+          "week": "2010-06-28",
+          "split": "train",
+          "actual": 97738.0
+        },
+        {
+          "week": "2010-07-05",
+          "split": "train",
+          "actual": 73924.0
+        },
+        {
+          "week": "2010-07-12",
+          "split": "train",
+          "actual": 83640.0
+        },
+        {
+          "week": "2010-07-19",
+          "split": "train",
+          "actual": 81613.0
+        },
+        {
+          "week": "2010-07-26",
+          "split": "train",
+          "actual": 71582.0
+        },
+        {
+          "week": "2010-08-02",
+          "split": "train",
+          "actual": 73029.0
+        },
+        {
+          "week": "2010-08-09",
+          "split": "train",
+          "actual": 180368.0
+        },
+        {
+          "week": "2010-08-16",
+          "split": "train",
+          "actual": 107198.0
+        },
+        {
+          "week": "2010-08-23",
+          "split": "train",
+          "actual": 81601.0
+        },
+        {
+          "week": "2010-08-30",
+          "split": "train",
+          "actual": 86591.0
+        },
+        {
+          "week": "2010-09-06",
+          "split": "train",
+          "actual": 74336.0
+        },
+        {
+          "week": "2010-09-13",
+          "split": "train",
+          "actual": 100132.0
+        },
+        {
+          "week": "2010-09-20",
+          "split": "train",
+          "actual": 137854.0
+        },
+        {
+          "week": "2010-09-27",
+          "split": "train",
+          "actual": 146581.0
+        },
+        {
+          "week": "2010-10-04",
+          "split": "train",
+          "actual": 162560.0
+        },
+        {
+          "week": "2010-10-11",
+          "split": "train",
+          "actual": 170810.0
+        },
+        {
+          "week": "2010-10-18",
+          "split": "train",
+          "actual": 123849.0
+        },
+        {
+          "week": "2010-10-25",
+          "split": "train",
+          "actual": 108503.0
+        },
+        {
+          "week": "2010-11-01",
+          "split": "train",
+          "actual": 160295.0
+        },
+        {
+          "week": "2010-11-08",
+          "split": "train",
+          "actual": 173767.0
+        },
+        {
+          "week": "2010-11-15",
+          "split": "train",
+          "actual": 166827.0
+        },
+        {
+          "week": "2010-11-22",
+          "split": "train",
+          "actual": 141689.0
+        },
+        {
+          "week": "2010-11-29",
+          "split": "train",
+          "actual": 143606.0
+        },
+        {
+          "week": "2010-12-06",
+          "split": "train",
+          "actual": 119220.0
+        },
+        {
+          "week": "2010-12-13",
+          "split": "train",
+          "actual": 104610.0
+        },
+        {
+          "week": "2010-12-20",
+          "split": "train",
+          "actual": 38170.0
+        },
+        {
+          "week": "2011-01-03",
+          "split": "train",
+          "actual": 75083.0
+        },
+        {
+          "week": "2011-01-10",
+          "split": "train",
+          "actual": 88648.0
+        },
+        {
+          "week": "2011-01-17",
+          "split": "train",
+          "actual": 69810.0
+        },
+        {
+          "week": "2011-01-24",
+          "split": "train",
+          "actual": 60884.0
+        },
+        {
+          "week": "2011-01-31",
+          "split": "train",
+          "actual": 68132.0
+        },
+        {
+          "week": "2011-02-07",
+          "split": "train",
+          "actual": 50356.0
+        },
+        {
+          "week": "2011-02-14",
+          "split": "train",
+          "actual": 80751.0
+        },
+        {
+          "week": "2011-02-21",
+          "split": "train",
+          "actual": 83488.0
+        },
+        {
+          "week": "2011-02-28",
+          "split": "train",
+          "actual": 68867.0
+        },
+        {
+          "week": "2011-03-07",
+          "split": "train",
+          "actual": 68384.0
+        },
+        {
+          "week": "2011-03-14",
+          "split": "train",
+          "actual": 86492.0
+        },
+        {
+          "week": "2011-03-21",
+          "split": "train",
+          "actual": 76776.0
+        },
+        {
+          "week": "2011-03-28",
+          "split": "train",
+          "actual": 104765.0
+        },
+        {
+          "week": "2011-04-04",
+          "split": "train",
+          "actual": 66325.0
+        },
+        {
+          "week": "2011-04-11",
+          "split": "train",
+          "actual": 86162.0
+        },
+        {
+          "week": "2011-04-18",
+          "split": "train",
+          "actual": 71262.0
+        },
+        {
+          "week": "2011-04-25",
+          "split": "train",
+          "actual": 50725.0
+        },
+        {
+          "week": "2011-05-02",
+          "split": "train",
+          "actual": 77275.0
+        },
+        {
+          "week": "2011-05-09",
+          "split": "train",
+          "actual": 107766.0
+        },
+        {
+          "week": "2011-05-16",
+          "split": "train",
+          "actual": 107134.0
+        },
+        {
+          "week": "2011-05-23",
+          "split": "train",
+          "actual": 83137.0
+        },
+        {
+          "week": "2011-05-30",
+          "split": "train",
+          "actual": 57713.0
+        },
+        {
+          "week": "2011-06-06",
+          "split": "train",
+          "actual": 96700.0
+        },
+        {
+          "week": "2011-06-13",
+          "split": "train",
+          "actual": 100674.0
+        },
+        {
+          "week": "2011-06-20",
+          "split": "train",
+          "actual": 72648.0
+        },
+        {
+          "week": "2011-06-27",
+          "split": "train",
+          "actual": 74963.0
+        },
+        {
+          "week": "2011-07-04",
+          "split": "train",
+          "actual": 91498.0
+        },
+        {
+          "week": "2011-07-11",
+          "split": "train",
+          "actual": 79955.0
+        },
+        {
+          "week": "2011-07-18",
+          "split": "train",
+          "actual": 107327.0
+        },
+        {
+          "week": "2011-07-25",
+          "split": "train",
+          "actual": 104294.0
+        },
+        {
+          "week": "2011-08-01",
+          "split": "train",
+          "actual": 99526.0
+        },
+        {
+          "week": "2011-08-08",
+          "split": "train",
+          "actual": 97767.0
+        },
+        {
+          "week": "2011-08-15",
+          "split": "train",
+          "actual": 97221.0
+        },
+        {
+          "week": "2011-08-22",
+          "split": "train",
+          "actual": 96356.0
+        },
+        {
+          "week": "2011-08-29",
+          "split": "train",
+          "actual": 75032.0
+        },
+        {
+          "week": "2011-09-05",
+          "split": "train",
+          "actual": 108882.0
+        },
+        {
+          "week": "2011-09-12",
+          "split": "train",
+          "actual": 120007.0
+        },
+        {
+          "week": "2011-09-19",
+          "split": "test",
+          "actual": 166302.0,
+          "naive_pred": 120007.0,
+          "ma4_pred": 100069.25,
+          "ridge_pred": 109228.38,
+          "rf_pred": 113260.57,
+          "hgb_pred": 123155.51,
+          "ci_lower": 118656.0,
+          "ci_upper": 127655.03
+        },
+        {
+          "week": "2011-09-26",
+          "split": "test",
+          "actual": 117990.0,
+          "naive_pred": 166302.0,
+          "ma4_pred": 117555.75,
+          "ridge_pred": 117681.77,
+          "rf_pred": 151376.6,
+          "hgb_pred": 158439.63,
+          "ci_lower": 153940.11,
+          "ci_upper": 162939.15
+        },
+        {
+          "week": "2011-10-03",
+          "split": "test",
+          "actual": 165038.0,
+          "naive_pred": 117990.0,
+          "ma4_pred": 128295.25,
+          "ridge_pred": 126871.66,
+          "rf_pred": 133715.54,
+          "hgb_pred": 138581.39,
+          "ci_lower": 134081.88,
+          "ci_upper": 143080.91
+        },
+        {
+          "week": "2011-10-10",
+          "split": "test",
+          "actual": 108341.0,
+          "naive_pred": 165038.0,
+          "ma4_pred": 142334.25,
+          "ridge_pred": 138763.17,
+          "rf_pred": 158108.34,
+          "hgb_pred": 158057.44,
+          "ci_lower": 153557.92,
+          "ci_upper": 162556.95
+        },
+        {
+          "week": "2011-10-17",
+          "split": "test",
+          "actual": 150279.0,
+          "naive_pred": 108341.0,
+          "ma4_pred": 139417.75,
+          "ridge_pred": 129576.23,
+          "rf_pred": 143475.81,
+          "hgb_pred": 149602.56,
+          "ci_lower": 145103.04,
+          "ci_upper": 154102.07
+        },
+        {
+          "week": "2011-10-24",
+          "split": "test",
+          "actual": 143891.0,
+          "naive_pred": 150279.0,
+          "ma4_pred": 135412.0,
+          "ridge_pred": 132202.56,
+          "rf_pred": 154783.83,
+          "hgb_pred": 152480.19,
+          "ci_lower": 147980.67,
+          "ci_upper": 156979.71
+        },
+        {
+          "week": "2011-10-31",
+          "split": "test",
+          "actual": 156330.0,
+          "naive_pred": 143891.0,
+          "ma4_pred": 141887.25,
+          "ridge_pred": 133892.4,
+          "rf_pred": 153473.78,
+          "hgb_pred": 165491.25,
+          "ci_lower": 160991.74,
+          "ci_upper": 169990.77
+        },
+        {
+          "week": "2011-11-07",
+          "split": "test",
+          "actual": 178276.0,
+          "naive_pred": 156330.0,
+          "ma4_pred": 139710.25,
+          "ridge_pred": 130768.34,
+          "rf_pred": 142348.45,
+          "hgb_pred": 159310.24,
+          "ci_lower": 154810.72,
+          "ci_upper": 163809.75
+        },
+        {
+          "week": "2011-11-14",
+          "split": "test",
+          "actual": 182851.0,
+          "naive_pred": 178276.0,
+          "ma4_pred": 157194.0,
+          "ridge_pred": 139571.91,
+          "rf_pred": 137097.79,
+          "hgb_pred": 131721.2,
+          "ci_lower": 127221.68,
+          "ci_upper": 136220.72
+        },
+        {
+          "week": "2011-11-21",
+          "split": "test",
+          "actual": 151428.0,
+          "naive_pred": 182851.0,
+          "ma4_pred": 165337.0,
+          "ridge_pred": 134182.91,
+          "rf_pred": 127332.4,
+          "hgb_pred": 113610.87,
+          "ci_lower": 109111.35,
+          "ci_upper": 118110.39
+        },
+        {
+          "week": "2011-11-28",
+          "split": "test",
+          "actual": 154610.0,
+          "naive_pred": 151428.0,
+          "ma4_pred": 167221.25,
+          "ridge_pred": 130413.1,
+          "rf_pred": 129073.26,
+          "hgb_pred": 125491.72,
+          "ci_lower": 120992.2,
+          "ci_upper": 129991.23
+        },
+        {
+          "week": "2011-12-05",
+          "split": "test",
+          "actual": 161725.0,
+          "naive_pred": 154610.0,
+          "ma4_pred": 166791.25,
+          "ridge_pred": 131367.47,
+          "rf_pred": 126021.29,
+          "hgb_pred": 119619.79,
+          "ci_lower": 115120.27,
+          "ci_upper": 124119.31
+        }
+      ]
+    }
+  },
+  "isolation_forest": {
+    "artifact_path": "data\\models\\isolation_forest_weekly.joblib",
+    "algorithm": "IsolationForest (200 trees, contamination=0.06)",
+    "features": [
+      "net_value_gbp",
+      "cancel_rate_pct",
+      "invoices",
+      "aov_gbp",
+      "wow_pct"
+    ],
+    "weeks_evaluated": 104,
+    "anomaly_count": 7,
+    "anomalies": [
+      {
+        "week": "2011-12-05",
+        "anomaly_score": -0.1935,
+        "net_value_gbp": 310951.69,
+        "cancel_rate_pct": 35.72,
+        "invoices": 509,
+        "aov_gbp": 950.36,
+        "wow_pct": 1.6
+      },
+      {
+        "week": "2011-01-17",
+        "anomaly_score": -0.1708,
+        "net_value_gbp": 130490.66,
+        "cancel_rate_pct": 37.66,
+        "invoices": 229,
+        "aov_gbp": 914.11,
+        "wow_pct": -29.5
+      },
+      {
+        "week": "2010-01-04",
+        "anomaly_score": -0.1678,
+        "net_value_gbp": 164721.85,
+        "cancel_rate_pct": 0.78,
+        "invoices": 200,
+        "aov_gbp": 830.05,
+        "wow_pct": 230.3
+      },
+      {
+        "week": "2009-12-21",
+        "anomaly_score": -0.0946,
+        "net_value_gbp": 49868.48,
+        "cancel_rate_pct": 3.57,
+        "invoices": 107,
+        "aov_gbp": 483.32,
+        "wow_pct": -80.0
+      },
+      {
+        "week": "2011-04-18",
+        "anomaly_score": -0.016,
+        "net_value_gbp": 113936.96,
+        "cancel_rate_pct": 17.65,
+        "invoices": 267,
+        "aov_gbp": 518.19,
+        "wow_pct": -21.0
+      },
+      {
+        "week": "2010-12-20",
+        "anomaly_score": -0.0069,
+        "net_value_gbp": 82700.53,
+        "cancel_rate_pct": 3.02,
+        "invoices": 158,
+        "aov_gbp": 539.74,
+        "wow_pct": -59.1
+      },
+      {
+        "week": "2011-11-14",
+        "anomaly_score": -0.0,
+        "net_value_gbp": 369129.47,
+        "cancel_rate_pct": 1.08,
+        "invoices": 687,
+        "aov_gbp": 543.2,
+        "wow_pct": 5.4
+      }
+    ]
+  }
+}
